@@ -29,6 +29,7 @@ namespace FilesCom.PowerShell.Engine
                 Deleted = source.Deleted,
                 Description = source.Description,
                 Definition = Values.Json(source.Definition),
+                ApplicationActions = Values.Json(source.ApplicationActions),
                 DestinationReplaceFrom = source.DestinationReplaceFrom,
                 DestinationReplaceTo = source.DestinationReplaceTo,
                 Destinations = Values.Copy(source.Destinations),
@@ -82,6 +83,16 @@ namespace FilesCom.PowerShell.Engine
         internal static Task<Models.Automation> FindAsync(FilesConnection connection, long id, Dictionary<string, object> parameters, FilesCallOptions options, CancellationToken cancellationToken)
         {
             return EngineCall.RunAsync(connection, options, cancellationToken, (client, requestOptions, token) => client.Automations.FindAsync(id, parameters, requestOptions, token), source => AutomationBridge.Project(source, connection, options));
+        }
+
+        internal static FilesPageSource<Models.AutomationApplicationAction> ListApplicationActions(FilesConnection connection, Dictionary<string, object> parameters, FilesCallOptions options)
+        {
+            return EngineCall.Pages(connection, options, (client, requestOptions) => client.Automations.ListApplicationActions(parameters, requestOptions), source => AutomationApplicationActionBridge.Project(source, connection, options));
+        }
+
+        internal static FilesPageSource<Models.AutomationApplication> ListApplications(FilesConnection connection, Dictionary<string, object> parameters, FilesCallOptions options)
+        {
+            return EngineCall.Pages(connection, options, (client, requestOptions) => client.Automations.ListApplications(parameters, requestOptions), source => AutomationApplicationBridge.Project(source, connection, options));
         }
 
         internal static Task<Models.AutomationAuthoringSchema> GetAuthoringSchemaAsync(FilesConnection connection, Dictionary<string, object> parameters, FilesCallOptions options, CancellationToken cancellationToken)

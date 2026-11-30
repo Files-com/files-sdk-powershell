@@ -29,6 +29,7 @@ namespace FilesCom.PowerShell.Engine
                 Username = source.Username,
                 ApiKeyId = source.ApiKeyId,
                 Definition = Values.Json(source.Definition),
+                ApplicationActions = Values.Json(source.ApplicationActions),
             };
         }
 

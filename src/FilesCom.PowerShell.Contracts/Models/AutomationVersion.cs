@@ -56,5 +56,10 @@ namespace FilesCom.PowerShell.Models
         /// Saved Automation v2 graph definition. Included when retrieving a single revision.
         /// </summary>
         public object Definition { get; internal set; }
+
+        /// <summary>
+        /// Normalized application action metadata keyed by pinned action fingerprint.
+        /// </summary>
+        public object ApplicationActions { get; internal set; }
     }
 }

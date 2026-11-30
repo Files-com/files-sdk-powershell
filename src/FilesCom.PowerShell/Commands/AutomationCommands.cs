@@ -157,6 +157,111 @@ namespace FilesCom.PowerShell.Commands
     }
 
     /// <summary>
+    /// List actions available for an Automation application.
+    /// </summary>
+    [Cmdlet("Get", "FilesAutomationApplicationAction", DefaultParameterSetName = "List", SupportsPaging = true)]
+    [OutputType(typeof(Models.AutomationApplicationAction), ParameterSetName = new[] { "List" })]
+    [OutputType(typeof(FilesPage<Models.AutomationApplicationAction>), ParameterSetName = new[] { "Page", "Continuation" })]
+    public sealed class GetFilesAutomationApplicationActionCommand : FilesListCmdlet<Models.AutomationApplicationAction>
+    {
+        /// <summary>
+        /// Used for pagination.  When a list request has more records available, cursors are provided in the response headers `X-Files-Cursor-Next` and `X-Files-Cursor-Prev`.  Send one of those cursor value here to resume an existing list from the next available record.  Note: many of our SDKs have iterator methods that will automatically handle cursor-based pagination.
+        /// </summary>
+        [Parameter(ParameterSetName = "List")]
+        [Parameter(ParameterSetName = "Page")]
+        [ValidateNotNull]
+        public string Cursor { get; set; }
+
+        /// <summary>
+        /// Number of records to show per page.  (Max: 10000, 1,000 or less is recommended).
+        /// </summary>
+        [Parameter(ParameterSetName = "List")]
+        [Parameter(ParameterSetName = "Page")]
+        [FilesInteger]
+        [ValidateNotNull]
+        public long? PerPage { get; set; }
+
+        /// <summary>
+        /// Application key returned by the Automation applications list.
+        /// </summary>
+        [Parameter(Mandatory = true, ParameterSetName = "List")]
+        [Parameter(Mandatory = true, ParameterSetName = "Page")]
+        [AllowEmptyString]
+        [ValidateNotNull]
+        public string ApplicationKey { get; set; }
+
+        /// <summary>List actions available for an Automation application.</summary>
+        protected override void Execute()
+        {
+            WriteList(connection => AutomationBridge.ListApplicationActions(connection, ListApplicationActionsParameters(), CallOptions));
+        }
+
+        private Dictionary<string, object> ListApplicationActionsParameters()
+        {
+            var parameters = new Dictionary<string, object>();
+            if (IsBound(nameof(Cursor)))
+            {
+                parameters["cursor"] = Cursor;
+            }
+            if (IsBound(nameof(PerPage)))
+            {
+                parameters["per_page"] = PerPage.Value;
+            }
+            if (IsBound(nameof(ApplicationKey)))
+            {
+                parameters["application_key"] = ApplicationKey;
+            }
+            return parameters;
+        }
+    }
+
+    /// <summary>
+    /// List applications available in the Automation builder.
+    /// </summary>
+    [Cmdlet("Get", "FilesAutomationApplication", DefaultParameterSetName = "List", SupportsPaging = true)]
+    [OutputType(typeof(Models.AutomationApplication), ParameterSetName = new[] { "List" })]
+    [OutputType(typeof(FilesPage<Models.AutomationApplication>), ParameterSetName = new[] { "Page", "Continuation" })]
+    public sealed class GetFilesAutomationApplicationCommand : FilesListCmdlet<Models.AutomationApplication>
+    {
+        /// <summary>
+        /// Used for pagination.  When a list request has more records available, cursors are provided in the response headers `X-Files-Cursor-Next` and `X-Files-Cursor-Prev`.  Send one of those cursor value here to resume an existing list from the next available record.  Note: many of our SDKs have iterator methods that will automatically handle cursor-based pagination.
+        /// </summary>
+        [Parameter(ParameterSetName = "List")]
+        [Parameter(ParameterSetName = "Page")]
+        [ValidateNotNull]
+        public string Cursor { get; set; }
+
+        /// <summary>
+        /// Number of records to show per page.  (Max: 10000, 1,000 or less is recommended).
+        /// </summary>
+        [Parameter(ParameterSetName = "List")]
+        [Parameter(ParameterSetName = "Page")]
+        [FilesInteger]
+        [ValidateNotNull]
+        public long? PerPage { get; set; }
+
+        /// <summary>List applications available in the Automation builder.</summary>
+        protected override void Execute()
+        {
+            WriteList(connection => AutomationBridge.ListApplications(connection, ListApplicationsParameters(), CallOptions));
+        }
+
+        private Dictionary<string, object> ListApplicationsParameters()
+        {
+            var parameters = new Dictionary<string, object>();
+            if (IsBound(nameof(Cursor)))
+            {
+                parameters["cursor"] = Cursor;
+            }
+            if (IsBound(nameof(PerPage)))
+            {
+                parameters["per_page"] = PerPage.Value;
+            }
+            return parameters;
+        }
+    }
+
+    /// <summary>
     /// Show the Automation v2 authoring schema and active node catalog.
     /// </summary>
     [Cmdlet("Get", "FilesAutomationAuthoringSchema")]

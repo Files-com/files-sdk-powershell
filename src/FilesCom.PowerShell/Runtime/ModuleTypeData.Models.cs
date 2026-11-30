@@ -21,12 +21,15 @@ namespace FilesCom.PowerShell.Runtime
             yield return Display(typeof(Models.ApiKey), new[] { "Id", "Name", "DescriptiveLabel", "UserId", "PermissionSet", "ExpiresAt" });
             yield return Display(typeof(Models.ApiRequestLog), new[] { "Username", "CreatedAt" });
             yield return Display(typeof(Models.App), new[] { "AppType", "DocumentationLinks", "ExtendedDescription", "ExtendedDescriptionForMarketingSite" });
+            yield return Display(typeof(Models.ApplicationConnection), new[] { "Id", "Name", "CreatedAt" });
             yield return Display(typeof(Models.As2IncomingMessage), new[] { "Id", "CreatedAt" });
             yield return Display(typeof(Models.As2OutgoingMessage), new[] { "Id", "CreatedAt" });
             yield return Display(typeof(Models.As2Partner), new[] { "Id", "Name" });
             yield return Display(typeof(Models.As2Station), new[] { "Id", "Name" });
             yield return Display(typeof(Models.Auto), new[] { "Dynamic" });
             yield return Display(typeof(Models.Automation), new[] { "Id", "Path", "Name" }, "Automation=AutomationType");
+            yield return Display(typeof(Models.AutomationApplication), new[] { "Key", "Name", "Brand", "LogoUrl" });
+            yield return Display(typeof(Models.AutomationApplicationAction), new[] { "Application", "Key", "Name", "Description" });
             yield return Display(typeof(Models.AutomationAuthoringSchema), new[] { "DefinitionSchema", "ErrorFamilies", "Nodes", "SchemaUrl" });
             yield return Display(typeof(Models.AutomationExecutionNode), new[] { "NodeId", "NodeType", "Status", "RunStage" });
             yield return Display(typeof(Models.AutomationLog), new[] { "Path", "Status", "CreatedAt" });

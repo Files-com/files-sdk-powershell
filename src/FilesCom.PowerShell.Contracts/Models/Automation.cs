@@ -58,6 +58,11 @@ namespace FilesCom.PowerShell.Models
         public object Definition { get; internal set; }
 
         /// <summary>
+        /// Normalized application action metadata keyed by pinned action fingerprint.
+        /// </summary>
+        public object ApplicationActions { get; internal set; }
+
+        /// <summary>
         /// If set, this string in the destination path will be replaced with the value in `destination_replace_to`.
         /// </summary>
         public string DestinationReplaceFrom { get; internal set; }
@@ -280,6 +285,7 @@ namespace FilesCom.PowerShell.Models
             Deleted = source.Deleted;
             Description = source.Description;
             Definition = source.Definition;
+            ApplicationActions = source.ApplicationActions;
             DestinationReplaceFrom = source.DestinationReplaceFrom;
             DestinationReplaceTo = source.DestinationReplaceTo;
             Destinations = source.Destinations;

@@ -118,6 +118,11 @@ namespace FilesCom.PowerShell.Models
         public object Definition { get; internal set; }
 
         /// <summary>
+        /// Normalized application action metadata keyed by pinned action fingerprint.
+        /// </summary>
+        public object ApplicationActions { get; internal set; }
+
+        /// <summary>
         /// Status and execution stage for each node in this run. For performance reasons, this is not provided when listing Automation runs.
         /// </summary>
         public object NodeStates { get; internal set; }
@@ -162,6 +167,7 @@ namespace FilesCom.PowerShell.Models
             SuccessfulOperations = source.SuccessfulOperations;
             FailedOperations = source.FailedOperations;
             Definition = source.Definition;
+            ApplicationActions = source.ApplicationActions;
             NodeStates = source.NodeStates;
             ExecutionNodes = source.ExecutionNodes;
             JournalUrl = source.JournalUrl;

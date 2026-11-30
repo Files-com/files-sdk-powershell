@@ -41,6 +41,7 @@ namespace FilesCom.PowerShell.Engine
                 SuccessfulOperations = source.SuccessfulOperations,
                 FailedOperations = source.FailedOperations,
                 Definition = Values.Json(source.Definition),
+                ApplicationActions = Values.Json(source.ApplicationActions),
                 NodeStates = Values.Json(source.NodeStates),
                 ExecutionNodes = Values.Array(source.ExecutionNodes, item => AutomationExecutionNodeBridge.Project(item, connection, options)),
                 JournalUrl = source.JournalUrl,

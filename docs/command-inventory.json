@@ -1,6 +1,6 @@
 {
   "generated_from_schema": "swagger_doc-production.json",
-  "schema_sha256": "25d6553fbf0c20ce170df5524ac3f1e33b76d5ed4abb9f871d9a1e59600ba92e",
+  "schema_sha256": "69e84cf9d8bf1f460701b117e3d1db29c8d22d0ddbae8eaab3aa12e15d6b6629",
   "commands": [
     {
       "name": "Approve-FilesPartnerSiteRequest",
@@ -863,6 +863,76 @@
       ]
     },
     {
+      "name": "Get-FilesApplicationConnection",
+      "model": "ApplicationConnection",
+      "parameter_sets": [
+        "List",
+        "Page",
+        "Continuation",
+        "Id"
+      ],
+      "should_process": false,
+      "confirm_impact": null,
+      "operations": [
+        {
+          "operation_id": "GetApplicationConnections",
+          "method": "GET",
+          "path": "/application_connections",
+          "sdk_member": "client.ApplicationConnections.List",
+          "result": "list",
+          "result_type": "ApplicationConnection",
+          "parameters": [
+            {
+              "name": "Cursor",
+              "wire_name": "cursor",
+              "type": "System.String",
+              "required": false
+            },
+            {
+              "name": "PerPage",
+              "wire_name": "per_page",
+              "type": "System.Int64",
+              "required": false
+            },
+            {
+              "name": "SortBy",
+              "wire_name": "sort_by",
+              "type": "System.Collections.IDictionary",
+              "required": false
+            },
+            {
+              "name": "Filter",
+              "wire_name": "filter",
+              "type": "System.Collections.IDictionary",
+              "required": false
+            },
+            {
+              "name": "FilterPrefix",
+              "wire_name": "filter_prefix",
+              "type": "System.Collections.IDictionary",
+              "required": false
+            }
+          ]
+        },
+        {
+          "operation_id": "GetApplicationConnectionsId",
+          "method": "GET",
+          "path": "/application_connections/{id}",
+          "sdk_member": "client.ApplicationConnections.FindAsync",
+          "result": "model",
+          "result_type": "ApplicationConnection",
+          "parameters": [
+            {
+              "name": "Id",
+              "wire_name": "id",
+              "type": "System.Int64",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Get-FilesArchiveEntry",
       "model": "File",
       "parameter_sets": [
@@ -1259,6 +1329,82 @@
               "name": "Id",
               "wire_name": "id",
               "type": "System.Int64",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Get-FilesAutomationApplication",
+      "model": "Automation",
+      "parameter_sets": [
+        "List",
+        "Page",
+        "Continuation"
+      ],
+      "should_process": false,
+      "confirm_impact": null,
+      "operations": [
+        {
+          "operation_id": "AutomationListApplications",
+          "method": "GET",
+          "path": "/automations/applications",
+          "sdk_member": "client.Automations.ListApplications",
+          "result": "list",
+          "result_type": "AutomationApplication",
+          "parameters": [
+            {
+              "name": "Cursor",
+              "wire_name": "cursor",
+              "type": "System.String",
+              "required": false
+            },
+            {
+              "name": "PerPage",
+              "wire_name": "per_page",
+              "type": "System.Int64",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Get-FilesAutomationApplicationAction",
+      "model": "Automation",
+      "parameter_sets": [
+        "List",
+        "Page",
+        "Continuation"
+      ],
+      "should_process": false,
+      "confirm_impact": null,
+      "operations": [
+        {
+          "operation_id": "AutomationListApplicationActions",
+          "method": "GET",
+          "path": "/automations/application_actions",
+          "sdk_member": "client.Automations.ListApplicationActions",
+          "result": "list",
+          "result_type": "AutomationApplicationAction",
+          "parameters": [
+            {
+              "name": "Cursor",
+              "wire_name": "cursor",
+              "type": "System.String",
+              "required": false
+            },
+            {
+              "name": "PerPage",
+              "wire_name": "per_page",
+              "type": "System.Int64",
+              "required": false
+            },
+            {
+              "name": "ApplicationKey",
+              "wire_name": "application_key",
+              "type": "System.String",
               "required": true
             }
           ]
@@ -9179,6 +9325,57 @@
       ]
     },
     {
+      "name": "New-FilesApplicationConnection",
+      "model": "ApplicationConnection",
+      "parameter_sets": [
+
+      ],
+      "should_process": true,
+      "confirm_impact": "Medium",
+      "operations": [
+        {
+          "operation_id": "PostApplicationConnections",
+          "method": "POST",
+          "path": "/application_connections",
+          "sdk_member": "client.ApplicationConnections.CreateAsync",
+          "result": "model",
+          "result_type": "ApplicationConnection",
+          "parameters": [
+            {
+              "name": "Name",
+              "wire_name": "name",
+              "type": "System.String",
+              "required": true
+            },
+            {
+              "name": "SecretId",
+              "wire_name": "secret_id",
+              "type": "System.Int64",
+              "required": false
+            },
+            {
+              "name": "ApplicationKey",
+              "wire_name": "application_key",
+              "type": "System.String",
+              "required": true
+            },
+            {
+              "name": "Origin",
+              "wire_name": "origin",
+              "type": "System.String",
+              "required": true
+            },
+            {
+              "name": "WorkspaceId",
+              "wire_name": "workspace_id",
+              "type": "System.Int64",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "New-FilesAs2Partner",
       "model": "As2Partner",
       "parameter_sets": [
@@ -15078,6 +15275,34 @@
       ]
     },
     {
+      "name": "Remove-FilesApplicationConnection",
+      "model": "ApplicationConnection",
+      "parameter_sets": [
+        "Id",
+        "InputObject"
+      ],
+      "should_process": true,
+      "confirm_impact": "High",
+      "operations": [
+        {
+          "operation_id": "DeleteApplicationConnectionsId",
+          "method": "DELETE",
+          "path": "/application_connections/{id}",
+          "sdk_member": "client.ApplicationConnections.DeleteAsync",
+          "result": "void",
+          "result_type": null,
+          "parameters": [
+            {
+              "name": "Id",
+              "wire_name": "id",
+              "type": "System.Int64",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Remove-FilesAs2Partner",
       "model": "As2Partner",
       "parameter_sets": [
@@ -17374,6 +17599,46 @@
               "name": "Name",
               "wire_name": "name",
               "type": "System.String",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Set-FilesApplicationConnection",
+      "model": "ApplicationConnection",
+      "parameter_sets": [
+        "Id",
+        "InputObject"
+      ],
+      "should_process": true,
+      "confirm_impact": "Medium",
+      "operations": [
+        {
+          "operation_id": "PatchApplicationConnectionsId",
+          "method": "PATCH",
+          "path": "/application_connections/{id}",
+          "sdk_member": "client.ApplicationConnections.UpdateAsync",
+          "result": "model",
+          "result_type": "ApplicationConnection",
+          "parameters": [
+            {
+              "name": "Id",
+              "wire_name": "id",
+              "type": "System.Int64",
+              "required": true
+            },
+            {
+              "name": "Name",
+              "wire_name": "name",
+              "type": "System.String",
+              "required": false
+            },
+            {
+              "name": "SecretId",
+              "wire_name": "secret_id",
+              "type": "System.Int64",
               "required": false
             }
           ]
