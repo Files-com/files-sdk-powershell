@@ -42,7 +42,7 @@ namespace FilesCom.PowerShell.Tests
         private static string S3PresignedUrl(string resource, string parameters, string signature)
         {
             DateTime now = DateTime.UtcNow;
-            string credential = Uri.EscapeDataString("AKIAFILESTESTSERVICE/" + now.ToString("yyyyMMdd", CultureInfo.InvariantCulture) + "/us-east-1/s3/aws4_request");
+            string credential = Uri.EscapeDataString("AKIDEXAMPLE/" + now.ToString("yyyyMMdd", CultureInfo.InvariantCulture) + "/us-east-1/s3/aws4_request");
             string signedAt = now.ToString("yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture);
             return $"{S3Url}{resource}?{parameters}X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential={credential}&X-Amz-Date={signedAt}&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature={signature}";
         }
