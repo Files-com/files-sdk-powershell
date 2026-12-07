@@ -224,7 +224,7 @@ HelpMessage: ''
 
 ### -FinalizeSnapshot
 
-If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.
+Has no effect. A Share Link's snapshot is always finalized when the link is created.
 
 ```yaml
 Type: System.Boolean

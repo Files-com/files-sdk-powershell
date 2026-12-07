@@ -266,7 +266,7 @@ namespace FilesCom.PowerShell.Commands
         public DateTimeOffset? ExpiresAt { get; set; }
 
         /// <summary>
-        /// If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.
+        /// Has no effect. A Share Link's snapshot is always finalized when the link is created.
         /// </summary>
         [Parameter()]
         [ValidateNotNull]
@@ -768,7 +768,7 @@ namespace FilesCom.PowerShell.Commands
         public DateTimeOffset? ExpiresAt { get; set; }
 
         /// <summary>
-        /// If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.
+        /// Has no effect. A Share Link's snapshot is always finalized when the link is created.
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
         [Parameter(ParameterSetName = "InputObject")]
