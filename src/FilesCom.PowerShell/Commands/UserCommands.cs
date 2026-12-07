@@ -1734,7 +1734,7 @@ namespace FilesCom.PowerShell.Commands
         public long? WorkspaceId { get; set; }
 
         /// <summary>
-        /// If true when changing authentication_method from `password` to `sso`, remove all two-factor methods. Ignored in all other cases.
+        /// If true when changing authentication_method from `password` to `sso`, remove all two-factor methods; ignored in all other cases. Whenever this is true and the user has a two-factor method whose setup is complete, the request requires re-authentication.
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
         [Parameter(ParameterSetName = "InputObject")]
