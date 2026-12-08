@@ -45,6 +45,7 @@
 /targets/common/shared/path_comparison.md
 /targets/common/shared/url_test_data.json
 /targets/dotnet/global.json
+/targets/mock-server/.dockerignore
 /targets/mock-server/.gitignore
 /targets/mock-server/.rubocop.yml
 /targets/mock-server/Dockerfile
@@ -56,7 +57,6 @@
 /targets/mock-server/config.ru
 /targets/mock-server/config/puma.rb
 /targets/mock-server/files-mock-server.rb
-/targets/mock-server/files.com-mock-server.gemspec
 /targets/mock-server/image-updates.sh
 /targets/mock-server/lib/base64_upload.rb
 /targets/mock-server/lib/grape_extensions.rb
