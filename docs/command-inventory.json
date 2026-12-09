@@ -1,6 +1,6 @@
 {
   "generated_from_schema": "swagger_doc-production.json",
-  "schema_sha256": "6506b7c0f0be8093eb460e1264bd351f856e1ba74ce281488b8ff088b4319a0b",
+  "schema_sha256": "929e1eb1bc238311927e77a3e4a7271aed0f7571543e8e10cc4b1139396714ec",
   "commands": [
     {
       "name": "Approve-FilesPartnerSiteRequest",

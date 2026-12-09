@@ -75,7 +75,7 @@ HelpMessage: ''
 
 ### -UserIds
 
-A list of user ids. If sent as a string, should be comma-delimited. Give the values as an array; the module joins them as the API expects.
+A list of group member user IDs. Users listed in `admin_ids` are also members, even if omitted from this list. If sent as a string, use a comma-delimited list. Give the values as an array; the module joins them as the API expects.
 
 ```yaml
 Type: System.Int64[]
@@ -96,7 +96,7 @@ HelpMessage: ''
 
 ### -AdminIds
 
-A list of group admin user ids. If sent as a string, should be comma-delimited. Give the values as an array; the module joins them as the API expects.
+A list of Group Admin user IDs. Each listed user is also a group member and receives the group's access, even if omitted from `user_ids`. If sent as a string, use a comma-delimited list. Give the values as an array; the module joins them as the API expects.
 
 ```yaml
 Type: System.Int64[]

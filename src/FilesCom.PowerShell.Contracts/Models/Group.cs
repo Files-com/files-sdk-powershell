@@ -28,7 +28,7 @@ namespace FilesCom.PowerShell.Models
         public string AllowedIps { get; internal set; }
 
         /// <summary>
-        /// Comma-delimited list of user IDs who are group administrators (separated by commas)
+        /// Comma-delimited list of Group Admin user IDs. These users are also group members and are included in `user_ids`.
         /// </summary>
         public string AdminIds { get; internal set; }
 
@@ -38,7 +38,7 @@ namespace FilesCom.PowerShell.Models
         public string Notes { get; internal set; }
 
         /// <summary>
-        /// Comma-delimited list of user IDs who belong to this group (separated by commas)
+        /// Comma-delimited list of user IDs who belong to this group, including all Group Admins.
         /// </summary>
         public string UserIds { get; internal set; }
 
