@@ -70,10 +70,10 @@ LONG DESCRIPTION
 
     When Files.com answers that the site is served from another region's
     address, a command moves on there as the connection's -RegionRelocation
-    allows: Automatic, the default, moves only to a verified HTTPS address
-    on port 443 with a public DNS name; Disabled never moves; a hashtable of
-    origin pairs moves only between the origins it lists, which a
-    development site may need:
+    allows: Automatic, the default, moves only to files.com or one of its
+    subdomains over verified HTTPS on port 443. Disabled never moves. A
+    hashtable of origin pairs moves only between the origins it lists, which
+    a custom domain or a development site may need:
 
         Connect-FilesAccount -ApiKey $apiKey -BaseUrl http://localhost:8080 `
             -RegionRelocation @{ 'http://localhost:8080' = 'http://localhost:8081' }

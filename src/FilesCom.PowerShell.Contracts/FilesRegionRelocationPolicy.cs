@@ -26,7 +26,7 @@ namespace FilesCom.PowerShell
 
         /// <summary>
         /// Moves when Files.com answers from the connection's address, over HTTPS whose certificate was checked as .NET
-        /// does by default, naming an HTTPS address on port 443 with a public DNS name. The default.
+        /// does by default, naming files.com or one of its subdomains over HTTPS on port 443. The default.
         /// </summary>
         public static FilesRegionRelocationPolicy Automatic { get; } = new FilesRegionRelocationPolicy(FilesRegionRelocation.Automatic, Array.Empty<FilesOriginPair>());
 
@@ -45,8 +45,8 @@ namespace FilesCom.PowerShell
         /// <summary>
         /// A policy that moves only between the given pairs, keyed by the origin the answer must come from, each value
         /// the origin, or origins, Files.com may name. A listed pair also allows what Automatic never does, such as a
-        /// port other than 443, a name that is not public, an IP address or plain HTTP, as a development site may need,
-        /// and an answer through a handler whose certificate checks cannot be seen.
+        /// custom domain, a port other than 443, a local name, an IP address or plain HTTP, as a development site may
+        /// need, and an answer through a handler whose certificate checks cannot be seen.
         /// </summary>
         public static FilesRegionRelocationPolicy Between(IDictionary pairs)
         {
@@ -112,7 +112,7 @@ namespace FilesCom.PowerShell
     /// <summary>How a <see cref="FilesRegionRelocationPolicy"/> decides whether a command moves to its site's region.</summary>
     public enum FilesRegionRelocation
     {
-        /// <summary>Moves to a verified HTTPS address on port 443 with a public DNS name.</summary>
+        /// <summary>Moves to files.com or one of its subdomains over verified HTTPS on port 443.</summary>
         Automatic,
 
         /// <summary>Never moves.</summary>
@@ -176,8 +176,8 @@ namespace FilesCom.PowerShell
         SameOrigin,
 
         /// <summary>
-        /// The policy does not move there: Automatic moves only to HTTPS on port 443 with a public DNS name, and a
-        /// policy of pairs only between the origins it lists.
+        /// The policy does not move there: Automatic moves only to files.com and its subdomains over HTTPS on port 443,
+        /// and a policy of pairs only between the origins it lists.
         /// </summary>
         NotAllowed,
 

@@ -218,10 +218,10 @@ namespace FilesCom.PowerShell.Commands
 
         /// <summary>
         /// Whether commands move on to the address Files.com names when it answers that the site is served from another
-        /// region: Automatic, the default, moves to a verified HTTPS address on port 443 with a public DNS name; Disabled
-        /// never moves, and the command fails with Files.RegionMismatch naming the address; a hashtable of origin pairs,
-        /// such as @{ 'https://files.example.com' = 'https://files.example.eu' }, moves only from each key to its value,
-        /// and also allows what Automatic never does, such as another port, a name that is not public or plain HTTP, as a
+        /// region: Automatic, the default, moves to files.com or one of its subdomains over verified HTTPS on port 443.
+        /// Disabled never moves, and the command fails with Files.RegionMismatch naming the address. A hashtable of origin
+        /// pairs, such as @{ 'https://files.example.com' = 'https://files.example.eu' }, moves only from each key to its
+        /// value, and also allows what Automatic never does, such as a custom domain, another port or plain HTTP, as a
         /// development site may need. A command that moves keeps the new address for its remaining requests, and so do the
         /// objects and pages it writes; the connection's own address is unchanged. Moving takes one of the command's
         /// retries (-MaxNetworkRetries).
