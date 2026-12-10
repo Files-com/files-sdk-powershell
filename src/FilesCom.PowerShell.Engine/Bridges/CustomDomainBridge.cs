@@ -26,6 +26,7 @@ namespace FilesCom.PowerShell.Engine
                 OutboundIpAddresses = Values.Copy(source.OutboundIpAddresses),
                 Domain = source.Domain,
                 Destination = source.Destination,
+                S3CorsAllowedOrigins = Values.Copy(source.S3CorsAllowedOrigins),
                 DnsStatus = source.DnsStatus,
                 SslCertificateId = source.SslCertificateId,
                 BrickManaged = source.BrickManaged,

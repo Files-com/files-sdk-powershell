@@ -6,7 +6,7 @@
     "format": "files-api-scenarios",
     "format_version": 1
   },
-  "schema_sha256": "929e1eb1bc238311927e77a3e4a7271aed0f7571543e8e10cc4b1139396714ec",
+  "schema_sha256": "f47e595e8151b0aeb204e6f9c159b170aeb87135e372aa17c6e4b8dbc21f41fa",
   "module_version": "1.1.0",
   "recipes": [
     {

@@ -1,6 +1,6 @@
 {
   "generated_from_schema": "swagger_doc-production.json",
-  "schema_sha256": "929e1eb1bc238311927e77a3e4a7271aed0f7571543e8e10cc4b1139396714ec",
+  "schema_sha256": "f47e595e8151b0aeb204e6f9c159b170aeb87135e372aa17c6e4b8dbc21f41fa",
   "commands": [
     {
       "name": "Approve-FilesPartnerSiteRequest",
@@ -10467,6 +10467,12 @@
               "required": false
             },
             {
+              "name": "S3CorsAllowedOrigins",
+              "wire_name": "s3_cors_allowed_origins",
+              "type": "System.String[]",
+              "required": false
+            },
+            {
               "name": "FolderBehaviorId",
               "wire_name": "folder_behavior_id",
               "type": "System.Int64",
@@ -18654,6 +18660,12 @@
               "name": "Destination",
               "wire_name": "destination",
               "type": "System.String",
+              "required": false
+            },
+            {
+              "name": "S3CorsAllowedOrigins",
+              "wire_name": "s3_cors_allowed_origins",
+              "type": "System.String[]",
               "required": false
             },
             {

@@ -43,6 +43,11 @@ namespace FilesCom.PowerShell.Models
         public string Destination { get; internal set; }
 
         /// <summary>
+        /// Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
+        /// </summary>
+        public string[] S3CorsAllowedOrigins { get; internal set; }
+
+        /// <summary>
         /// Current DNS verification status.
         /// </summary>
         public string DnsStatus { get; internal set; }
@@ -87,6 +92,7 @@ namespace FilesCom.PowerShell.Models
             OutboundIpAddresses = source.OutboundIpAddresses;
             Domain = source.Domain;
             Destination = source.Destination;
+            S3CorsAllowedOrigins = source.S3CorsAllowedOrigins;
             DnsStatus = source.DnsStatus;
             SslCertificateId = source.SslCertificateId;
             BrickManaged = source.BrickManaged;
