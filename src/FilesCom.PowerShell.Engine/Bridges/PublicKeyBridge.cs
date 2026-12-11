@@ -28,6 +28,8 @@ namespace FilesCom.PowerShell.Engine
                 Expired = source.Expired,
                 Fingerprint = source.Fingerprint,
                 FingerprintSha256 = source.FingerprintSha256,
+                KeyType = source.KeyType,
+                KeySize = source.KeySize,
                 Status = source.Status,
                 LastLoginAt = Values.Utc(source.LastLoginAt),
                 GeneratedPrivateKey = Values.Secret(source.GeneratedPrivateKey),

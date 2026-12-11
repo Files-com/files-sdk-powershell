@@ -53,6 +53,16 @@ namespace FilesCom.PowerShell.Models
         public string FingerprintSha256 { get; internal set; }
 
         /// <summary>
+        /// SSH public key type. Not available while a key is being generated or if the key cannot be parsed.
+        /// </summary>
+        public string KeyType { get; internal set; }
+
+        /// <summary>
+        /// SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.
+        /// </summary>
+        public long? KeySize { get; internal set; }
+
+        /// <summary>
         /// Only returned when generating keys. Can be invalid, not_generated, generating, complete
         /// </summary>
         public string Status { get; internal set; }
@@ -94,6 +104,8 @@ namespace FilesCom.PowerShell.Models
             Expired = source.Expired;
             Fingerprint = source.Fingerprint;
             FingerprintSha256 = source.FingerprintSha256;
+            KeyType = source.KeyType;
+            KeySize = source.KeySize;
             Status = source.Status;
             LastLoginAt = source.LastLoginAt;
             GeneratedPrivateKey = source.GeneratedPrivateKey;
