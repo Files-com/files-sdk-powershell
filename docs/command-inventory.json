@@ -1,6 +1,6 @@
 {
   "generated_from_schema": "swagger_doc-production.json",
-  "schema_sha256": "a82e8a89e9011ba12e9f037560e4d0474d9cb8d8c517e9e37874acfa81a50fe7",
+  "schema_sha256": "0985ccf6c3c10b67796cd7b0fc33e11f7b3b55f462b035a6f97ba97091e02895",
   "commands": [
     {
       "name": "Approve-FilesPartnerSiteRequest",
@@ -1429,6 +1429,33 @@
           "result_type": "AutomationAuthoringSchema",
           "parameters": [
 
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Get-FilesAutomationFormFillerPreview",
+      "model": "AutomationFormFillerPreview",
+      "parameter_sets": [
+
+      ],
+      "should_process": false,
+      "confirm_impact": null,
+      "operations": [
+        {
+          "operation_id": "GetAutomationFormFillerPreviewsId",
+          "method": "GET",
+          "path": "/automation_form_filler_previews/{id}",
+          "sdk_member": "client.AutomationFormFillerPreviews.FindAsync",
+          "result": "model",
+          "result_type": "AutomationFormFillerPreview",
+          "parameters": [
+            {
+              "name": "Id",
+              "wire_name": "id",
+              "type": "System.Int64",
+              "required": true
+            }
           ]
         }
       ]
@@ -9798,6 +9825,57 @@
               "name": "WorkspaceId",
               "wire_name": "workspace_id",
               "type": "System.Int64",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "New-FilesAutomationFormFillerPreview",
+      "model": "AutomationFormFillerPreview",
+      "parameter_sets": [
+
+      ],
+      "should_process": true,
+      "confirm_impact": "Medium",
+      "operations": [
+        {
+          "operation_id": "PostAutomationFormFillerPreviews",
+          "method": "POST",
+          "path": "/automation_form_filler_previews",
+          "sdk_member": "client.AutomationFormFillerPreviews.CreateAsync",
+          "result": "model",
+          "result_type": "AutomationFormFillerPreview",
+          "parameters": [
+            {
+              "name": "Mode",
+              "wire_name": "mode",
+              "type": "System.String",
+              "required": true
+            },
+            {
+              "name": "TemplateFile",
+              "wire_name": "template_file",
+              "type": "System.String",
+              "required": true
+            },
+            {
+              "name": "MappingScript",
+              "wire_name": "mapping_script",
+              "type": "System.String",
+              "required": false
+            },
+            {
+              "name": "FlattenPdf",
+              "wire_name": "flatten_pdf",
+              "type": "System.Boolean",
+              "required": false
+            },
+            {
+              "name": "ShrinkPdfText",
+              "wire_name": "shrink_pdf_text",
+              "type": "System.Boolean",
               "required": false
             }
           ]

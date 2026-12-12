@@ -2,7 +2,7 @@
     # One .NET Standard assembly is the module on both editions, so importing runs no script: it works where the
     # execution policy lets no script run. The assembly loads the engine built for the running .NET.
     RootModule = 'FilesCom.PowerShell.dll'
-    ModuleVersion = '1.1.49'
+    ModuleVersion = '1.1.50'
     GUID = '5d1b1c55-7e02-4f4b-9f6e-3c1a8d2b6f90'
     Author = 'Files.com'
     CompanyName = 'Files.com'
@@ -45,6 +45,7 @@
         'Get-FilesAutomationApplication'
         'Get-FilesAutomationApplicationAction'
         'Get-FilesAutomationAuthoringSchema'
+        'Get-FilesAutomationFormFillerPreview'
         'Get-FilesAutomationLog'
         'Get-FilesAutomationRun'
         'Get-FilesAutomationRunNode'
@@ -183,6 +184,7 @@
         'New-FilesAutomaticConcurrency'
         'New-FilesAutomaticPartSizing'
         'New-FilesAutomation'
+        'New-FilesAutomationFormFillerPreview'
         'New-FilesBehavior'
         'New-FilesBundle'
         'New-FilesBundleNotification'

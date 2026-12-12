@@ -32,6 +32,7 @@ namespace FilesCom.PowerShell.Runtime
             yield return Display(typeof(Models.AutomationApplicationAction), new[] { "Application", "Key", "Name", "Description" });
             yield return Display(typeof(Models.AutomationAuthoringSchema), new[] { "DefinitionSchema", "ErrorFamilies", "Nodes", "SchemaUrl" });
             yield return Display(typeof(Models.AutomationExecutionNode), new[] { "NodeId", "NodeType", "Status", "RunStage" });
+            yield return Display(typeof(Models.AutomationFormFillerPreview), new[] { "Id", "Status", "CreatedAt" });
             yield return Display(typeof(Models.AutomationLog), new[] { "Path", "Status", "CreatedAt" });
             yield return Display(typeof(Models.AutomationRun), new[] { "Id", "Status", "CreatedAt" });
             yield return Display(typeof(Models.AutomationVersion), new[] { "Id", "Username", "CreatedAt" });
