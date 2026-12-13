@@ -1169,7 +1169,7 @@ HelpMessage: ''
 
 ### -SessionExpiryMinutes
 
-Session expiry in minutes
+Session expiry in minutes, from 15 to 10080. Set to null to use the default.
 
 ```yaml
 Type: System.Int64

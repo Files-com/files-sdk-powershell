@@ -478,7 +478,7 @@ namespace FilesCom.PowerShell.Commands
         public string IntegrationCentricRemoteServerAdminAccess { get; set; }
 
         /// <summary>
-        /// Session expiry in minutes
+        /// Session expiry in minutes, from 15 to 10080. Set to null to use the default.
         /// </summary>
         [Parameter()]
         [FilesInteger]

@@ -843,7 +843,7 @@ namespace FilesCom.PowerShell.Models
         public string SmtpUsername { get; internal set; }
 
         /// <summary>
-        /// Session expiry in minutes
+        /// Session expiry in minutes, from 15 to 10080. Set to null to use the default.
         /// </summary>
         public long? SessionExpiryMinutes { get; internal set; }
 
