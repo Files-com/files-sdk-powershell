@@ -291,7 +291,7 @@ HelpMessage: ''
 
 ### -LiteralPath
 
-The local file to write, used exactly as written, or an existing folder to write the file into under its remote name. The folder must exist.
+The local file to write, used exactly as written, or an existing folder to write the file into under its remote name. The folder must exist. On Windows, a file whose name Windows reserves for a device, such as NUL, CON or COM1, is refused with Files.InvalidArgument before anything is sent.
 
 ```yaml
 Type: System.String

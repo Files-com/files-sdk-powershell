@@ -205,22 +205,11 @@ namespace FilesCom.PowerShell.Runtime
         }
 
         // A name Windows would turn into another file's: one ending in a dot or a space, which it drops, so that two
-        // remote names land on one local file, or a reserved device name such as CON, NUL or COM1, with any extension,
-        // which names a device rather than a file. Checked as the engine checks the names of a folder download.
+        // remote names land on one local file. The engine refuses a device's name, such as NUL, in the destination.
         private static bool IsWindowsAlias(string name)
         {
-            if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            {
-                return false;
-            }
-            if (name.EndsWith(".", StringComparison.Ordinal) || name.EndsWith(" ", StringComparison.Ordinal))
-            {
-                return true;
-            }
-            string stem = name.Split('.')[0].TrimEnd(' ').ToUpperInvariant();
-            return stem == "CON" || stem == "PRN" || stem == "AUX" || stem == "NUL"
-                || (stem.Length == 4 && (stem.StartsWith("COM", StringComparison.Ordinal) || stem.StartsWith("LPT", StringComparison.Ordinal))
-                    && ((stem[3] >= '0' && stem[3] <= '9') || stem[3] == '¹' || stem[3] == '²' || stem[3] == '³'));
+            return RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
+                && (name.EndsWith(".", StringComparison.Ordinal) || name.EndsWith(" ", StringComparison.Ordinal));
         }
 
         private static void RequireFileSystem(ProviderInfo provider, string path)

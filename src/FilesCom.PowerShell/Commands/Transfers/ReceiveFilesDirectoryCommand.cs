@@ -41,7 +41,9 @@ namespace FilesCom.PowerShell.Commands
         /// The local directory to download into, used exactly as written, and created with the folders above it if
         /// missing when the download starts; they stay whatever follows. The folder's contents go directly into it. For
         /// piped folders, a script block such as { Join-Path ./downloads $_.DisplayName } gives each its own directory;
-        /// two folders of one command never download into the same one, or one inside the other.
+        /// two folders of one command never download into the same one, or one inside the other. On Windows, a directory
+        /// whose name Windows reserves for a device, such as NUL, is refused with Files.InvalidArgument before anything is
+        /// sent.
         /// </summary>
         [Parameter(Mandatory = true, Position = 1, ParameterSetName = RemotePathSet)]
         [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true, ParameterSetName = InputObjectSet)]
