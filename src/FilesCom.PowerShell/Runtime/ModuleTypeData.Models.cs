@@ -78,7 +78,7 @@ namespace FilesCom.PowerShell.Runtime
             yield return Display(typeof(Models.FormField), new[] { "Id", "Label", "Required", "HelpText" });
             yield return Display(typeof(Models.FormFieldSet), new[] { "Id", "Title" });
             yield return Display(typeof(Models.FtpActionLog), new[] { "Path", "Name", "Username", "Status", "CreatedAt" });
-            yield return Display(typeof(Models.GpgKey), new[] { "Id", "Name" });
+            yield return Display(typeof(Models.GpgKey), new[] { "Id", "Name", "Status" });
             yield return Display(typeof(Models.Group), new[] { "Id", "Name", "Usernames" });
             yield return Display(typeof(Models.GroupUser), new[] { "GroupName", "GroupId", "UserId", "Admin" });
             yield return Display(typeof(Models.HistoryExport), new[] { "Id", "Status" });

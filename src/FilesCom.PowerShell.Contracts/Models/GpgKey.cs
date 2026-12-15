@@ -48,6 +48,16 @@ namespace FilesCom.PowerShell.Models
         public long? UserId { get; internal set; }
 
         /// <summary>
+        /// Key generation status. Only returned for generated keys.
+        /// </summary>
+        public string Status { get; internal set; }
+
+        /// <summary>
+        /// Key generation error message. Only returned for generated keys.
+        /// </summary>
+        public string StatusMessage { get; internal set; }
+
+        /// <summary>
         /// MD5 hash of the GPG public key
         /// </summary>
         public string PublicKeyMd5 { get; internal set; }
@@ -83,6 +93,8 @@ namespace FilesCom.PowerShell.Models
             PartnerId = source.PartnerId;
             PartnerName = source.PartnerName;
             UserId = source.UserId;
+            Status = source.Status;
+            StatusMessage = source.StatusMessage;
             PublicKeyMd5 = source.PublicKeyMd5;
             PrivateKeyMd5 = source.PrivateKeyMd5;
             GeneratedPublicKey = source.GeneratedPublicKey;

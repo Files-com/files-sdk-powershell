@@ -258,6 +258,13 @@ namespace FilesCom.PowerShell.Commands
         [ValidateNotNull]
         public string GenerateEmail { get; set; }
 
+        /// <summary>
+        /// Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
+        /// </summary>
+        [Parameter()]
+        [ValidateNotNull]
+        public string GenerateKeyType { get; set; }
+
         /// <summary>Create GPG Key.</summary>
         protected override void Execute()
         {
@@ -317,6 +324,10 @@ namespace FilesCom.PowerShell.Commands
             if (IsBound(nameof(GenerateEmail)))
             {
                 parameters["generate_email"] = GenerateEmail;
+            }
+            if (IsBound(nameof(GenerateKeyType)))
+            {
+                parameters["generate_key_type"] = GenerateKeyType;
             }
             return parameters;
         }

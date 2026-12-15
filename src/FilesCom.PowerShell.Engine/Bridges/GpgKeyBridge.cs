@@ -27,6 +27,8 @@ namespace FilesCom.PowerShell.Engine
                 PartnerId = source.PartnerId,
                 PartnerName = source.PartnerName,
                 UserId = source.UserId,
+                Status = source.Status,
+                StatusMessage = source.StatusMessage,
                 PublicKeyMd5 = source.PublicKeyMd5,
                 PrivateKeyMd5 = source.PrivateKeyMd5,
                 GeneratedPublicKey = source.GeneratedPublicKey,
