@@ -433,6 +433,11 @@ namespace FilesCom.PowerShell.Models
         public string Email { get; internal set; }
 
         /// <summary>
+        /// Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
+        /// </summary>
+        public bool ExavaultApiAvailable { get; internal set; }
+
+        /// <summary>
         /// Are FedRAMP security restrictions enabled for this site?
         /// </summary>
         public bool Fedramp { get; internal set; }

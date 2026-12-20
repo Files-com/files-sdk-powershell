@@ -948,6 +948,13 @@ namespace FilesCom.PowerShell.Commands
         public bool? ShowUserNotificationsLogInLink { get; set; }
 
         /// <summary>
+        /// Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
+        /// </summary>
+        [Parameter()]
+        [ValidateNotNull]
+        public bool? ExavaultApiAvailable { get; set; }
+
+        /// <summary>
         /// Sftp Host Key Type
         /// </summary>
         [Parameter()]
@@ -1897,6 +1904,10 @@ namespace FilesCom.PowerShell.Commands
             if (IsBound(nameof(ShowUserNotificationsLogInLink)))
             {
                 parameters["show_user_notifications_log_in_link"] = ShowUserNotificationsLogInLink.Value;
+            }
+            if (IsBound(nameof(ExavaultApiAvailable)))
+            {
+                parameters["exavault_api_available"] = ExavaultApiAvailable.Value;
             }
             if (IsBound(nameof(SftpHostKeyType)))
             {

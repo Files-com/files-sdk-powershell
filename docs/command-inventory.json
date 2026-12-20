@@ -1,6 +1,6 @@
 {
   "generated_from_schema": "swagger_doc-production.json",
-  "schema_sha256": "ea4841bbc7b09b3db05581864057d4cf875132fe0394a38edfddd310a8bfff87",
+  "schema_sha256": "e11bb447d6759078a0bba5bb61ac0745d8665cdf722ce614a88ed322313a2db9",
   "commands": [
     {
       "name": "Approve-FilesPartnerSiteRequest",
@@ -22463,6 +22463,12 @@
             {
               "name": "ShowUserNotificationsLogInLink",
               "wire_name": "show_user_notifications_log_in_link",
+              "type": "System.Boolean",
+              "required": false
+            },
+            {
+              "name": "ExavaultApiAvailable",
+              "wire_name": "exavault_api_available",
               "type": "System.Boolean",
               "required": false
             },

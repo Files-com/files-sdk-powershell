@@ -104,6 +104,7 @@ namespace FilesCom.PowerShell.Engine
                 DomainHstsHeader = source.DomainHstsHeader,
                 DomainLetsencryptChain = source.DomainLetsencryptChain,
                 Email = source.Email,
+                ExavaultApiAvailable = source.ExavaultApiAvailable,
                 Fedramp = source.Fedramp,
                 FilesComRemoteServerEnabled = source.FilesComRemoteServerEnabled,
                 FtpEnabled = source.FtpEnabled,
