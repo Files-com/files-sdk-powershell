@@ -381,7 +381,7 @@ namespace FilesCom.PowerShell.Commands
         public string AwsAccessKey { get; set; }
 
         /// <summary>
-        /// Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
+        /// Azure Blob Storage: Account name
         /// </summary>
         [Parameter()]
         [ValidateNotNull]
@@ -395,7 +395,7 @@ namespace FilesCom.PowerShell.Commands
         public string AzureBlobStorageContainer { get; set; }
 
         /// <summary>
-        /// Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
+        /// Azure Blob Storage: Custom DNS suffix
         /// </summary>
         [Parameter()]
         [ValidateNotNull]
@@ -409,14 +409,14 @@ namespace FilesCom.PowerShell.Commands
         public bool? AzureBlobStorageHierarchicalNamespace { get; set; }
 
         /// <summary>
-        /// Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+        /// Azure Files: Storage Account name
         /// </summary>
         [Parameter()]
         [ValidateNotNull]
         public string AzureFilesStorageAccount { get; set; }
 
         /// <summary>
-        /// Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
+        /// Azure Files: Custom DNS suffix
         /// </summary>
         [Parameter()]
         [ValidateNotNull]
@@ -465,7 +465,7 @@ namespace FilesCom.PowerShell.Commands
         public string CloudflareBucket { get; set; }
 
         /// <summary>
-        /// Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
+        /// Cloudflare: endpoint
         /// </summary>
         [Parameter()]
         [ValidateNotNull]
@@ -535,7 +535,7 @@ namespace FilesCom.PowerShell.Commands
         public string FilesAgentVersion { get; set; }
 
         /// <summary>
-        /// Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
+        /// Route traffic to outbound on a files-agent
         /// </summary>
         [Parameter()]
         [FilesInteger]
@@ -586,7 +586,7 @@ namespace FilesCom.PowerShell.Commands
         public string GoogleCloudStorageS3CompatibleAccessKey { get; set; }
 
         /// <summary>
-        /// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
+        /// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
         /// </summary>
         [Parameter()]
         [ValidateNotNull]
@@ -702,7 +702,7 @@ namespace FilesCom.PowerShell.Commands
         public string S3CompatibleBucket { get; set; }
 
         /// <summary>
-        /// S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
+        /// S3-compatible: endpoint
         /// </summary>
         [Parameter()]
         [ValidateNotNull]
@@ -1441,7 +1441,7 @@ namespace FilesCom.PowerShell.Commands
         public string AwsAccessKey { get; set; }
 
         /// <summary>
-        /// Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
+        /// Azure Blob Storage: Account name
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
         [Parameter(ParameterSetName = "InputObject")]
@@ -1457,7 +1457,7 @@ namespace FilesCom.PowerShell.Commands
         public string AzureBlobStorageContainer { get; set; }
 
         /// <summary>
-        /// Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
+        /// Azure Blob Storage: Custom DNS suffix
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
         [Parameter(ParameterSetName = "InputObject")]
@@ -1473,7 +1473,7 @@ namespace FilesCom.PowerShell.Commands
         public bool? AzureBlobStorageHierarchicalNamespace { get; set; }
 
         /// <summary>
-        /// Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+        /// Azure Files: Storage Account name
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
         [Parameter(ParameterSetName = "InputObject")]
@@ -1481,7 +1481,7 @@ namespace FilesCom.PowerShell.Commands
         public string AzureFilesStorageAccount { get; set; }
 
         /// <summary>
-        /// Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
+        /// Azure Files: Custom DNS suffix
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
         [Parameter(ParameterSetName = "InputObject")]
@@ -1537,7 +1537,7 @@ namespace FilesCom.PowerShell.Commands
         public string CloudflareBucket { get; set; }
 
         /// <summary>
-        /// Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
+        /// Cloudflare: endpoint
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
         [Parameter(ParameterSetName = "InputObject")]
@@ -1617,7 +1617,7 @@ namespace FilesCom.PowerShell.Commands
         public string FilesAgentVersion { get; set; }
 
         /// <summary>
-        /// Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
+        /// Route traffic to outbound on a files-agent
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
         [Parameter(ParameterSetName = "InputObject")]
@@ -1675,7 +1675,7 @@ namespace FilesCom.PowerShell.Commands
         public string GoogleCloudStorageS3CompatibleAccessKey { get; set; }
 
         /// <summary>
-        /// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
+        /// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
         [Parameter(ParameterSetName = "InputObject")]
@@ -1807,7 +1807,7 @@ namespace FilesCom.PowerShell.Commands
         public string S3CompatibleBucket { get; set; }
 
         /// <summary>
-        /// S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
+        /// S3-compatible: endpoint
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
         [Parameter(ParameterSetName = "InputObject")]

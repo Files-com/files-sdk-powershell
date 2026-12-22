@@ -558,7 +558,7 @@ HelpMessage: ''
 
 ### -AzureBlobStorageAccount
 
-Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
+Azure Blob Storage: Account name
 
 ```yaml
 Type: System.String
@@ -600,7 +600,7 @@ HelpMessage: ''
 
 ### -AzureBlobStorageDnsSuffix
 
-Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
+Azure Blob Storage: Custom DNS suffix
 
 ```yaml
 Type: System.String
@@ -642,7 +642,7 @@ HelpMessage: ''
 
 ### -AzureFilesStorageAccount
 
-Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+Azure Files: Storage Account name
 
 ```yaml
 Type: System.String
@@ -663,7 +663,7 @@ HelpMessage: ''
 
 ### -AzureFilesStorageDnsSuffix
 
-Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
+Azure Files: Custom DNS suffix
 
 ```yaml
 Type: System.String
@@ -810,7 +810,7 @@ HelpMessage: ''
 
 ### -CloudflareEndpoint
 
-Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
+Cloudflare: endpoint
 
 ```yaml
 Type: System.String
@@ -1020,7 +1020,7 @@ HelpMessage: ''
 
 ### -OutboundAgentId
 
-Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
+Route traffic to outbound on a files-agent
 
 ```yaml
 Type: System.Int64
@@ -1167,7 +1167,7 @@ HelpMessage: ''
 
 ### -Hostname
 
-Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
+Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
 
 ```yaml
 Type: System.String
@@ -1503,7 +1503,7 @@ HelpMessage: ''
 
 ### -S3CompatibleEndpoint
 
-S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
+S3-compatible: endpoint
 
 ```yaml
 Type: System.String
