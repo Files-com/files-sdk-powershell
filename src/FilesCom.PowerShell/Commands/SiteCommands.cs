@@ -1237,11 +1237,11 @@ namespace FilesCom.PowerShell.Commands
         public string EmailFooterCustomText { get; set; }
 
         /// <summary>
-        /// SMTP server hostname or IP
+        /// SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change.
         /// </summary>
         [Parameter()]
         [ValidateNotNull]
-        public string SmtpAddress { get; set; }
+        public System.Security.SecureString SmtpAddress { get; set; }
 
         /// <summary>
         /// SMTP server authentication type
@@ -1407,7 +1407,7 @@ namespace FilesCom.PowerShell.Commands
         public bool? RedirectOldSubdomain { get; set; }
 
         /// <summary>
-        /// Password for SMTP server.
+        /// Password for SMTP server. Required when changing smtp_address if SMTP authentication is enabled.
         /// </summary>
         [Parameter()]
         [ValidateNotNull]
@@ -2071,7 +2071,7 @@ namespace FilesCom.PowerShell.Commands
             }
             if (IsBound(nameof(SmtpAddress)))
             {
-                parameters["smtp_address"] = SmtpAddress;
+                parameters["smtp_address"] = RequestValues.Reveal(SmtpAddress);
             }
             if (IsBound(nameof(SmtpAuthentication)))
             {

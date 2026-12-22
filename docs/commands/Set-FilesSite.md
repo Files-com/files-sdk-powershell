@@ -3416,10 +3416,10 @@ HelpMessage: ''
 
 ### -SmtpAddress
 
-SMTP server hostname or IP
+SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change. Give a SecureString, such as one from Read-Host -AsSecureString or Get-Secret; text typed on the command line, even inside ConvertTo-SecureString, stays in command history.
 
 ```yaml
-Type: System.String
+Type: System.Security.SecureString
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
@@ -3920,7 +3920,7 @@ HelpMessage: ''
 
 ### -SmtpPassword
 
-Password for SMTP server. Give a SecureString, such as one from Read-Host -AsSecureString or Get-Secret; text typed on the command line, even inside ConvertTo-SecureString, stays in command history.
+Password for SMTP server. Required when changing smtp_address if SMTP authentication is enabled. Give a SecureString, such as one from Read-Host -AsSecureString or Get-Secret; text typed on the command line, even inside ConvertTo-SecureString, stays in command history.
 
 ```yaml
 Type: System.Security.SecureString

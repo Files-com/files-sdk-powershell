@@ -117,7 +117,7 @@ HelpMessage: ''
 
 ### -AllowCredentialChanges
 
-Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
 
 ```yaml
 Type: System.Boolean

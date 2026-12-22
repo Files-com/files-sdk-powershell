@@ -818,7 +818,7 @@ namespace FilesCom.PowerShell.Models
         public string SitePublicHeader { get; internal set; }
 
         /// <summary>
-        /// SMTP server hostname or IP
+        /// SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change.
         /// </summary>
         public string SmtpAddress { get; internal set; }
 
