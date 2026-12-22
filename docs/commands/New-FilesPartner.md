@@ -222,10 +222,31 @@ HelpMessage: ''
 
 ### -PartnerChannelTemplateId
 
-ID of the Partner Channel Template assigned to this Partner.
+First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
 
 ```yaml
 Type: System.Int64
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -PartnerChannelTemplateIds
+
+IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+
+```yaml
+Type: System.Int64[]
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

@@ -169,12 +169,20 @@ namespace FilesCom.PowerShell.Commands
         public string Notes { get; set; }
 
         /// <summary>
-        /// ID of the Partner Channel Template assigned to this Partner.
+        /// First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
         /// </summary>
         [Parameter()]
         [FilesInteger]
         [ValidateNotNull]
         public long? PartnerChannelTemplateId { get; set; }
+
+        /// <summary>
+        /// IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+        /// </summary>
+        [Parameter()]
+        [FilesInteger]
+        [ValidateNotNull]
+        public long[] PartnerChannelTemplateIds { get; set; }
 
         /// <summary>
         /// ID of the Group responsible for this Partner.
@@ -281,6 +289,10 @@ namespace FilesCom.PowerShell.Commands
             if (IsBound(nameof(PartnerChannelTemplateId)))
             {
                 parameters["partner_channel_template_id"] = PartnerChannelTemplateId.Value;
+            }
+            if (IsBound(nameof(PartnerChannelTemplateIds)))
+            {
+                parameters["partner_channel_template_ids"] = RequestValues.Int64s(PartnerChannelTemplateIds);
             }
             if (IsBound(nameof(ResponsibleGroupId)))
             {
@@ -395,13 +407,22 @@ namespace FilesCom.PowerShell.Commands
         public string Notes { get; set; }
 
         /// <summary>
-        /// ID of the Partner Channel Template assigned to this Partner.
+        /// First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
         [Parameter(ParameterSetName = "InputObject")]
         [FilesInteger]
         [ValidateNotNull]
         public long? PartnerChannelTemplateId { get; set; }
+
+        /// <summary>
+        /// IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+        /// </summary>
+        [Parameter(ParameterSetName = "Id")]
+        [Parameter(ParameterSetName = "InputObject")]
+        [FilesInteger]
+        [ValidateNotNull]
+        public long[] PartnerChannelTemplateIds { get; set; }
 
         /// <summary>
         /// ID of the Group responsible for this Partner.
@@ -527,6 +548,10 @@ namespace FilesCom.PowerShell.Commands
             if (IsBound(nameof(PartnerChannelTemplateId)))
             {
                 parameters["partner_channel_template_id"] = PartnerChannelTemplateId.Value;
+            }
+            if (IsBound(nameof(PartnerChannelTemplateIds)))
+            {
+                parameters["partner_channel_template_ids"] = RequestValues.Int64s(PartnerChannelTemplateIds);
             }
             if (IsBound(nameof(ResponsibleGroupId)))
             {

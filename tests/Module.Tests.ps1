@@ -215,7 +215,7 @@ Describe 'The module''s identity and notices' {
         if ($script:BuildInfo.packages | Where-Object license -EQ 'Apache-2.0') {
             $notices | Should -Match 'Apache License\s+Version 2\.0, January 2004'
             $notices | Should -Match 'Apache log4net\s+Copyright 2004-2025 The Apache Software Foundation'
-            $notices | Should -Match 'License and notice texts from https://github\.com/apache/logging-log4net rel/3\.5\.0'
+            $notices | Should -Match 'License and notice texts from https://github\.com/apache/logging-log4net rel/3\.6\.0'
         }
         foreach ($assembly in Get-ChildItem -LiteralPath (Join-Path $script:ModuleDirectory 'core') -Recurse -Filter '*.dll' -File | Where-Object Name -NotIn $ownAssemblies) {
             $directory = Get-RelativeModulePath ($assembly.DirectoryName -replace '[\\/]runtimes[\\/].*$', '')

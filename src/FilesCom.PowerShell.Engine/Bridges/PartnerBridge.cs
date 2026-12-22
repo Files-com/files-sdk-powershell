@@ -34,6 +34,7 @@ namespace FilesCom.PowerShell.Engine
                 Notes = source.Notes,
                 PartnerAdminIds = Values.Copy(source.PartnerAdminIds),
                 PartnerChannelTemplateId = source.PartnerChannelTemplateId,
+                PartnerChannelTemplateIds = Values.Copy(source.PartnerChannelTemplateIds),
                 PartnershipRole = source.PartnershipRole,
                 ResponsibleGroupId = source.ResponsibleGroupId,
                 ResponsibleUserId = source.ResponsibleUserId,

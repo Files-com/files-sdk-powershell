@@ -14,7 +14,7 @@
           "Polly.Core": "8.8.0",
           "System.Configuration.ConfigurationManager": "10.0.16",
           "System.Text.Json": "10.0.16",
-          "log4net": "3.5.0"
+          "log4net": "3.6.0"
         }
       },
       "Microsoft.NETFramework.ReferenceAssemblies": {
@@ -28,8 +28,8 @@
       },
       "log4net": {
         "type": "Transitive",
-        "resolved": "3.5.0",
-        "contentHash": "JJJ1L3/WJZA8OAyaz0ghG8+DNo2t9qn0nbV3HzIBVMheO62R1Zdz+mvyizpYsYDu/+k35tg324r2P/LCvAtfKw=="
+        "resolved": "3.6.0",
+        "contentHash": "LKkom1WX2wJWe7COrfGvQwaobvLrzxI2ky/IrEFyQlsmj/HGTy284fKiTqb1IusL7zozOgKlzAp56twVMyujBw=="
       },
       "Microsoft.Bcl.AsyncInterfaces": {
         "type": "Transitive",
@@ -257,7 +257,7 @@
           "Polly.Core": "8.8.0",
           "System.Configuration.ConfigurationManager": "10.0.16",
           "System.Text.Json": "10.0.16",
-          "log4net": "3.5.0"
+          "log4net": "3.6.0"
         }
       },
       "NETStandard.Library": {
@@ -271,8 +271,8 @@
       },
       "log4net": {
         "type": "Transitive",
-        "resolved": "3.5.0",
-        "contentHash": "JJJ1L3/WJZA8OAyaz0ghG8+DNo2t9qn0nbV3HzIBVMheO62R1Zdz+mvyizpYsYDu/+k35tg324r2P/LCvAtfKw==",
+        "resolved": "3.6.0",
+        "contentHash": "LKkom1WX2wJWe7COrfGvQwaobvLrzxI2ky/IrEFyQlsmj/HGTy284fKiTqb1IusL7zozOgKlzAp56twVMyujBw==",
         "dependencies": {
           "System.Configuration.ConfigurationManager": "4.5.0"
         }
@@ -502,13 +502,13 @@
           "Microsoft.Extensions.Http": "10.0.16",
           "Polly.Core": "8.8.0",
           "System.Configuration.ConfigurationManager": "10.0.16",
-          "log4net": "3.5.0"
+          "log4net": "3.6.0"
         }
       },
       "log4net": {
         "type": "Transitive",
-        "resolved": "3.5.0",
-        "contentHash": "JJJ1L3/WJZA8OAyaz0ghG8+DNo2t9qn0nbV3HzIBVMheO62R1Zdz+mvyizpYsYDu/+k35tg324r2P/LCvAtfKw==",
+        "resolved": "3.6.0",
+        "contentHash": "LKkom1WX2wJWe7COrfGvQwaobvLrzxI2ky/IrEFyQlsmj/HGTy284fKiTqb1IusL7zozOgKlzAp56twVMyujBw==",
         "dependencies": {
           "System.Configuration.ConfigurationManager": "4.5.0"
         }
@@ -668,13 +668,13 @@
           "Polly.Core": "8.8.0",
           "System.Configuration.ConfigurationManager": "10.0.16",
           "System.Text.Json": "10.0.16",
-          "log4net": "3.5.0"
+          "log4net": "3.6.0"
         }
       },
       "log4net": {
         "type": "Transitive",
-        "resolved": "3.5.0",
-        "contentHash": "JJJ1L3/WJZA8OAyaz0ghG8+DNo2t9qn0nbV3HzIBVMheO62R1Zdz+mvyizpYsYDu/+k35tg324r2P/LCvAtfKw==",
+        "resolved": "3.6.0",
+        "contentHash": "LKkom1WX2wJWe7COrfGvQwaobvLrzxI2ky/IrEFyQlsmj/HGTy284fKiTqb1IusL7zozOgKlzAp56twVMyujBw==",
         "dependencies": {
           "System.Configuration.ConfigurationManager": "4.5.0"
         }
