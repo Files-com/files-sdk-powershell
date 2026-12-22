@@ -714,7 +714,7 @@ HelpMessage: ''
 
 ### -AzureBlobStorageAccount
 
-Azure Blob Storage: Account name
+Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
 
 ```yaml
 Type: System.String
@@ -768,7 +768,7 @@ HelpMessage: ''
 
 ### -AzureBlobStorageDnsSuffix
 
-Azure Blob Storage: Custom DNS suffix
+Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 
 ```yaml
 Type: System.String
@@ -822,7 +822,7 @@ HelpMessage: ''
 
 ### -AzureFilesStorageAccount
 
-Azure Files: Storage Account name
+Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
 
 ```yaml
 Type: System.String
@@ -849,7 +849,7 @@ HelpMessage: ''
 
 ### -AzureFilesStorageDnsSuffix
 
-Azure Files: Custom DNS suffix
+Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 
 ```yaml
 Type: System.String
@@ -1038,7 +1038,7 @@ HelpMessage: ''
 
 ### -CloudflareEndpoint
 
-Cloudflare: endpoint
+Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
 
 ```yaml
 Type: System.String
@@ -1308,7 +1308,7 @@ HelpMessage: ''
 
 ### -OutboundAgentId
 
-Route traffic to outbound on a files-agent
+Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
 
 ```yaml
 Type: System.Int64
@@ -1497,7 +1497,7 @@ HelpMessage: ''
 
 ### -Hostname
 
-Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
 
 ```yaml
 Type: System.String
@@ -1929,7 +1929,7 @@ HelpMessage: ''
 
 ### -S3CompatibleEndpoint
 
-S3-compatible: endpoint
+S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
 
 ```yaml
 Type: System.String

@@ -185,12 +185,11 @@ namespace FilesCom.PowerShell.Commands
         public string Name { get; set; }
 
         /// <summary>
-        /// Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+        /// Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change.
         /// </summary>
         [Parameter(Mandatory = true)]
-        [AllowEmptyString]
         [ValidateNotNull]
-        public string Uri { get; set; }
+        public System.Security.SecureString Uri { get; set; }
 
         /// <summary>
         /// Public certificate for AS2 Partner.  Note: This is the certificate for AS2 message security, not a certificate used for HTTPS authentication.
@@ -271,7 +270,7 @@ namespace FilesCom.PowerShell.Commands
             }
             if (IsBound(nameof(Uri)))
             {
-                parameters["uri"] = Uri;
+                parameters["uri"] = RequestValues.Reveal(Uri);
             }
             if (IsBound(nameof(PublicCertificate)))
             {
@@ -378,12 +377,12 @@ namespace FilesCom.PowerShell.Commands
         public string Name { get; set; }
 
         /// <summary>
-        /// Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+        /// Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change.
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
         [Parameter(ParameterSetName = "InputObject")]
         [ValidateNotNull]
-        public string Uri { get; set; }
+        public System.Security.SecureString Uri { get; set; }
 
         /// <summary>
         /// Public certificate for AS2 Partner.  Note: This is the certificate for AS2 message security, not a certificate used for HTTPS authentication.
@@ -478,7 +477,7 @@ namespace FilesCom.PowerShell.Commands
             }
             if (IsBound(nameof(Uri)))
             {
-                parameters["uri"] = Uri;
+                parameters["uri"] = RequestValues.Reveal(Uri);
             }
             if (IsBound(nameof(PublicCertificate)))
             {

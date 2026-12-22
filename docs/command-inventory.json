@@ -1,6 +1,6 @@
 {
   "generated_from_schema": "swagger_doc-production.json",
-  "schema_sha256": "4f5656e920cd60a3f2a311b17b95d0f70c8cd549c3f98af1a384d75cb431162e",
+  "schema_sha256": "9263c07f83ab3848c1d38db9a1f4910c5a2bb02c50d11c5f25f83fcdf141421e",
   "commands": [
     {
       "name": "Approve-FilesPartnerSiteRequest",
@@ -9482,7 +9482,7 @@
             {
               "name": "Uri",
               "wire_name": "uri",
-              "type": "System.String",
+              "type": "System.Security.SecureString",
               "required": true
             },
             {
@@ -17822,7 +17822,7 @@
             {
               "name": "Uri",
               "wire_name": "uri",
-              "type": "System.String",
+              "type": "System.Security.SecureString",
               "required": false
             },
             {
