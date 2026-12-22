@@ -28,7 +28,7 @@ namespace FilesCom.PowerShell.Models
         public string AuthenticationMethod { get; internal set; }
 
         /// <summary>
-        /// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+        /// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         public string Hostname { get; internal set; }
 
@@ -258,7 +258,7 @@ namespace FilesCom.PowerShell.Models
         public string SharepointSiteUrl { get; internal set; }
 
         /// <summary>
-        /// Azure Blob Storage: Account name
+        /// Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         public string AzureBlobStorageAccount { get; internal set; }
 
@@ -273,12 +273,12 @@ namespace FilesCom.PowerShell.Models
         public bool AzureBlobStorageHierarchicalNamespace { get; internal set; }
 
         /// <summary>
-        /// Azure Blob Storage: Custom DNS suffix
+        /// Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         public string AzureBlobStorageDnsSuffix { get; internal set; }
 
         /// <summary>
-        /// Azure Files: Storage Account name
+        /// Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         public string AzureFilesStorageAccount { get; internal set; }
 
@@ -288,7 +288,7 @@ namespace FilesCom.PowerShell.Models
         public string AzureFilesStorageShareName { get; internal set; }
 
         /// <summary>
-        /// Azure Files: Custom DNS suffix
+        /// Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         public string AzureFilesStorageDnsSuffix { get; internal set; }
 
@@ -298,7 +298,7 @@ namespace FilesCom.PowerShell.Models
         public string S3CompatibleBucket { get; internal set; }
 
         /// <summary>
-        /// S3-compatible: endpoint
+        /// S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         public string S3CompatibleEndpoint { get; internal set; }
 
@@ -368,7 +368,7 @@ namespace FilesCom.PowerShell.Models
         public bool DirectTransferAvailable { get; internal set; }
 
         /// <summary>
-        /// Route traffic to outbound on a files-agent
+        /// Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
         /// </summary>
         public long? OutboundAgentId { get; internal set; }
 
@@ -398,7 +398,7 @@ namespace FilesCom.PowerShell.Models
         public string CloudflareAccessKey { get; internal set; }
 
         /// <summary>
-        /// Cloudflare: endpoint
+        /// Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         public string CloudflareEndpoint { get; internal set; }
 

@@ -336,10 +336,10 @@ HelpMessage: ''
 
 ### -Uri
 
-Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change. Give a SecureString, such as one from Read-Host -AsSecureString or Get-Secret; text typed on the command line, even inside ConvertTo-SecureString, stays in command history.
 
 ```yaml
-Type: System.String
+Type: System.Security.SecureString
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

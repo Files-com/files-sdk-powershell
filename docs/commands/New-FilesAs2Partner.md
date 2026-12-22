@@ -37,7 +37,7 @@ The command supports -WhatIf, which describes the change without sending it to F
 ### Example 1: Create AS2 Partner
 
 ```powershell
-New-FilesAs2Partner -As2StationId 1 -Name 'AS2 Partner Name' -Uri 'example' -EnableDedicatedIps $true -HttpAuthUsername 'username'
+New-FilesAs2Partner -As2StationId 1 -Name 'AS2 Partner Name' -Uri (Read-Host -AsSecureString) -EnableDedicatedIps $true -HttpAuthUsername 'username'
 ```
 
 Writes the as2 partner returned.
@@ -45,7 +45,7 @@ Writes the as2 partner returned.
 ### Example 2: Preview the change
 
 ```powershell
-New-FilesAs2Partner -As2StationId 1 -Name 'AS2 Partner Name' -Uri 'example' -EnableDedicatedIps $true -HttpAuthUsername 'username' -WhatIf
+New-FilesAs2Partner -As2StationId 1 -Name 'AS2 Partner Name' -Uri (Read-Host -AsSecureString) -EnableDedicatedIps $true -HttpAuthUsername 'username' -WhatIf
 ```
 
 Describes the change without sending anything to Files.com.
@@ -264,10 +264,10 @@ HelpMessage: ''
 
 ### -Uri
 
-Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change. Give a SecureString, such as one from Read-Host -AsSecureString or Get-Secret; text typed on the command line, even inside ConvertTo-SecureString, stays in command history.
 
 ```yaml
-Type: System.String
+Type: System.Security.SecureString
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
