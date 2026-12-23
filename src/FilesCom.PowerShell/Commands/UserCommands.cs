@@ -2092,6 +2092,14 @@ namespace FilesCom.PowerShell.Commands
         public long? NewOwnerId { get; set; }
 
         /// <summary>
+        /// If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.
+        /// </summary>
+        [Parameter(ParameterSetName = "Id")]
+        [Parameter(ParameterSetName = "InputObject")]
+        [ValidateNotNull]
+        public bool? RevokeBundles { get; set; }
+
+        /// <summary>
         /// The user to act on, such as one written by another FilesCom command. The command uses its
         /// Id and the connection that fetched it.
         /// </summary>
@@ -2119,6 +2127,10 @@ namespace FilesCom.PowerShell.Commands
             if (IsBound(nameof(NewOwnerId)))
             {
                 parameters["new_owner_id"] = NewOwnerId.Value;
+            }
+            if (IsBound(nameof(RevokeBundles)))
+            {
+                parameters["revoke_bundles"] = RevokeBundles.Value;
             }
             return parameters;
         }
