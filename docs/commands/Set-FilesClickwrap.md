@@ -120,7 +120,7 @@ HelpMessage: ''
 
 ### -Body
 
-Body text of Clickwrap (supports Markdown formatting).
+Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
 
 ```yaml
 Type: System.String

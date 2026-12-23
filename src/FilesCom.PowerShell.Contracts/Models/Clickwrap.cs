@@ -23,7 +23,7 @@ namespace FilesCom.PowerShell.Models
         public string Name { get; internal set; }
 
         /// <summary>
-        /// Body text of Clickwrap (supports Markdown formatting).
+        /// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         /// </summary>
         public string Body { get; internal set; }
 
@@ -42,6 +42,11 @@ namespace FilesCom.PowerShell.Models
         /// </summary>
         public string UseWithInboxes { get; internal set; }
 
+        /// <summary>
+        /// Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+        /// </summary>
+        public bool InUse { get; internal set; }
+
         // Takes the values Files.com returned for this same resource after a change, so an -InputObject shows its
         // resource as it now is. The object keeps its connection.
         internal void CopyFrom(Clickwrap source)
@@ -52,6 +57,7 @@ namespace FilesCom.PowerShell.Models
             UseWithUsers = source.UseWithUsers;
             UseWithBundles = source.UseWithBundles;
             UseWithInboxes = source.UseWithInboxes;
+            InUse = source.InUse;
         }
     }
 }

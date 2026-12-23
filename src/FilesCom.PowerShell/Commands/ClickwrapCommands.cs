@@ -106,7 +106,7 @@ namespace FilesCom.PowerShell.Commands
         public string Name { get; set; }
 
         /// <summary>
-        /// Body text of Clickwrap (supports Markdown formatting).
+        /// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         /// </summary>
         [Parameter()]
         [ValidateNotNull]
@@ -197,7 +197,7 @@ namespace FilesCom.PowerShell.Commands
         public string Name { get; set; }
 
         /// <summary>
-        /// Body text of Clickwrap (supports Markdown formatting).
+        /// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
         [Parameter(ParameterSetName = "InputObject")]

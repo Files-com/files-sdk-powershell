@@ -26,6 +26,7 @@ namespace FilesCom.PowerShell.Engine
                 UseWithUsers = source.UseWithUsers,
                 UseWithBundles = source.UseWithBundles,
                 UseWithInboxes = source.UseWithInboxes,
+                InUse = source.InUse,
             };
         }
 
