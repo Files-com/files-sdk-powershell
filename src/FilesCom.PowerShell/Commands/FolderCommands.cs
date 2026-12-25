@@ -59,7 +59,7 @@ namespace FilesCom.PowerShell.Commands
         public System.Collections.IDictionary SortBy { get; set; }
 
         /// <summary>
-        /// If specified, will search the folders/files list by name. Ignores text before last `/`. This is the same API used by the search bar in the web UI when running 'Search This Folder'.  Search results are a best effort, not real time, and not guaranteed to perfectly match the latest folder listing.  Results may be truncated if more than 1,000 possible matches exist.  This field should only be used for ad-hoc (human) searching, and not as part of an automated process.
+        /// If specified, will search the folders/files list by name. Ignores text before last `/`. This is the same API used by the search bar in the web UI when running 'Search This Folder'.  Search results are a best effort, not real time, and not guaranteed to perfectly match the latest folder listing.  Results may be truncated if 10,000 or more possible matches exist, in which case the response includes the header `X-Files-Search-Truncated: true`.  This field should only be used for ad-hoc (human) searching, and not as part of an automated process.
         /// </summary>
         [Parameter(ParameterSetName = "List")]
         [Parameter(ParameterSetName = "Page")]
@@ -75,7 +75,7 @@ namespace FilesCom.PowerShell.Commands
         public string SearchCustomMetadataKey { get; set; }
 
         /// <summary>
-        /// Search entire site?  If true, we will search the entire site.  Do not provide a path when using this parameter.  The search term must contain at least 3 characters after replacing `*` with spaces and trimming leading and trailing whitespace.  This is the same API used by the search bar in the web UI when running 'Search All Files'.  Search results are a best effort, not real time, and not guaranteed to match every file.  This field should only be used for ad-hoc (human) searching, and not as part of an automated process.
+        /// Search entire site?  If true, we will search the entire site.  Do not provide a path when using this parameter.  The search term must contain at least 3 characters after replacing `*` with spaces and trimming leading and trailing whitespace.  This is the same API used by the search bar in the web UI when running 'Search All Files'.  Search results are a best effort, not real time, and not guaranteed to match every file.  Results may be truncated if 10,000 or more possible matches exist, in which case the response includes the header `X-Files-Search-Truncated: true`.  This field should only be used for ad-hoc (human) searching, and not as part of an automated process.
         /// </summary>
         [Parameter(ParameterSetName = "List")]
         [Parameter(ParameterSetName = "Page")]
