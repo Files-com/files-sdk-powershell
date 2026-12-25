@@ -33,7 +33,6 @@ namespace FilesCom.PowerShell.Engine
                 PrivateKeyMd5 = source.PrivateKeyMd5,
                 GeneratedPublicKey = source.GeneratedPublicKey,
                 GeneratedPrivateKey = Values.Secret(source.GeneratedPrivateKey),
-                PrivateKeyPasswordMd5 = source.PrivateKeyPasswordMd5,
             };
         }
 

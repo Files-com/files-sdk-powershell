@@ -82,11 +82,6 @@ namespace FilesCom.PowerShell.Models
         /// </summary>
         public string PublicCertificateNotAfter { get; internal set; }
 
-        /// <summary>
-        /// MD5 hash of private key password used for message security.
-        /// </summary>
-        public string PrivateKeyPasswordMd5 { get; internal set; }
-
         // Takes the values Files.com returned for this same resource after a change, so an -InputObject shows its
         // resource as it now is. The object keeps its connection.
         internal void CopyFrom(As2Station source)
@@ -105,7 +100,6 @@ namespace FilesCom.PowerShell.Models
             PublicCertificateSerial = source.PublicCertificateSerial;
             PublicCertificateNotBefore = source.PublicCertificateNotBefore;
             PublicCertificateNotAfter = source.PublicCertificateNotAfter;
-            PrivateKeyPasswordMd5 = source.PrivateKeyPasswordMd5;
         }
     }
 }

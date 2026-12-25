@@ -77,11 +77,6 @@ namespace FilesCom.PowerShell.Models
         /// </summary>
         public FilesSecret GeneratedPrivateKey { get; internal set; }
 
-        /// <summary>
-        /// GPG private key password. Only required for password protected keys.
-        /// </summary>
-        public string PrivateKeyPasswordMd5 { get; internal set; }
-
         // Takes the values Files.com returned for this same resource after a change, so an -InputObject shows its
         // resource as it now is. The object keeps its connection.
         internal void CopyFrom(GpgKey source)
@@ -99,7 +94,6 @@ namespace FilesCom.PowerShell.Models
             PrivateKeyMd5 = source.PrivateKeyMd5;
             GeneratedPublicKey = source.GeneratedPublicKey;
             GeneratedPrivateKey = source.GeneratedPrivateKey;
-            PrivateKeyPasswordMd5 = source.PrivateKeyPasswordMd5;
         }
     }
 }

@@ -34,7 +34,6 @@ namespace FilesCom.PowerShell.Engine
                 PublicCertificateSerial = source.PublicCertificateSerial,
                 PublicCertificateNotBefore = source.PublicCertificateNotBefore,
                 PublicCertificateNotAfter = source.PublicCertificateNotAfter,
-                PrivateKeyPasswordMd5 = source.PrivateKeyPasswordMd5,
             };
         }
 
