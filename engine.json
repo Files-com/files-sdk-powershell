@@ -1,6 +1,6 @@
 {
   "comment": "The FilesCom .NET SDK package the module is built on. Before build.sh runs, build/Restore-PublishedEngine.ps1 restores it from NuGet and records its SHA-256 here and in the engine lock.",
   "package": "FilesCom",
-  "version": "2.0.111",
-  "schema_sha256": "01043dd0101089652c0ca817d3d84b84633ff8df9b0631445580fdfccf1989b1"
+  "version": "2.0.112",
+  "schema_sha256": "dc0e7496db15c16f447b5cf66c680682e943e0b827f3e211dd6300707a0ab42a"
 }
