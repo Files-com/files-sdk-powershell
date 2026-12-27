@@ -37,7 +37,7 @@ The command supports -WhatIf, which describes the change without sending it to F
 ### Example 1: send_test_entry SIEM HTTP Destination
 
 ```powershell
-Send-FilesSiemHttpDestinationTestEntry -DestinationType 'example' -DestinationUrl 'example'
+Send-FilesSiemHttpDestinationTestEntry -DestinationType 'example' -Name 'example'
 ```
 
 Sends the request and writes nothing when it succeeds.
@@ -45,7 +45,7 @@ Sends the request and writes nothing when it succeeds.
 ### Example 2: Preview the change
 
 ```powershell
-Send-FilesSiemHttpDestinationTestEntry -DestinationType 'example' -DestinationUrl 'example' -WhatIf
+Send-FilesSiemHttpDestinationTestEntry -DestinationType 'example' -Name 'example' -WhatIf
 ```
 
 Describes the change without sending anything to Files.com.
@@ -96,10 +96,10 @@ HelpMessage: ''
 
 ### -DestinationUrl
 
-Destination Url
+Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change. Give a SecureString, such as one from Read-Host -AsSecureString or Get-Secret; text typed on the command line, even inside ConvertTo-SecureString, stays in command history.
 
 ```yaml
-Type: System.String
+Type: System.Security.SecureString
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

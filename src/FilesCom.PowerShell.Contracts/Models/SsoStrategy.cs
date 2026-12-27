@@ -233,22 +233,22 @@ namespace FilesCom.PowerShell.Models
         public string PublicSsoDomain { get; internal set; }
 
         /// <summary>
-        /// LDAP host
+        /// LDAP host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
         /// </summary>
         public string LdapHost { get; internal set; }
 
         /// <summary>
-        /// LDAP backup host
+        /// LDAP backup host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
         /// </summary>
         public string LdapHost2 { get; internal set; }
 
         /// <summary>
-        /// LDAP backup host
+        /// LDAP backup host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
         /// </summary>
         public string LdapHost3 { get; internal set; }
 
         /// <summary>
-        /// LDAP port
+        /// LDAP port. Changing this clears the saved LDAP password unless ldap_password is provided with the change.
         /// </summary>
         public long? LdapPort { get; internal set; }
 

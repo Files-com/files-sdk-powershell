@@ -313,11 +313,11 @@ namespace FilesCom.PowerShell.Commands
         public string DestinationType { get; set; }
 
         /// <summary>
-        /// Destination Url
+        /// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         /// </summary>
         [Parameter()]
         [ValidateNotNull]
-        public string DestinationUrl { get; set; }
+        public System.Security.SecureString DestinationUrl { get; set; }
 
         /// <summary>Create SIEM HTTP Destination.</summary>
         protected override void Execute()
@@ -465,7 +465,7 @@ namespace FilesCom.PowerShell.Commands
             }
             if (IsBound(nameof(DestinationUrl)))
             {
-                parameters["destination_url"] = DestinationUrl;
+                parameters["destination_url"] = RequestValues.Reveal(DestinationUrl);
             }
             return parameters;
         }
@@ -493,11 +493,11 @@ namespace FilesCom.PowerShell.Commands
         public string DestinationType { get; set; }
 
         /// <summary>
-        /// Destination Url
+        /// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         /// </summary>
         [Parameter()]
         [ValidateNotNull]
-        public string DestinationUrl { get; set; }
+        public System.Security.SecureString DestinationUrl { get; set; }
 
         /// <summary>
         /// Name for this Destination
@@ -743,7 +743,7 @@ namespace FilesCom.PowerShell.Commands
             }
             if (IsBound(nameof(DestinationUrl)))
             {
-                parameters["destination_url"] = DestinationUrl;
+                parameters["destination_url"] = RequestValues.Reveal(DestinationUrl);
             }
             if (IsBound(nameof(Name)))
             {
@@ -1147,12 +1147,12 @@ namespace FilesCom.PowerShell.Commands
         public string DestinationType { get; set; }
 
         /// <summary>
-        /// Destination Url
+        /// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
         [Parameter(ParameterSetName = "InputObject")]
         [ValidateNotNull]
-        public string DestinationUrl { get; set; }
+        public System.Security.SecureString DestinationUrl { get; set; }
 
         /// <summary>
         /// The siem http destination to act on, such as one written by another FilesCom command. The command uses its
@@ -1315,7 +1315,7 @@ namespace FilesCom.PowerShell.Commands
             }
             if (IsBound(nameof(DestinationUrl)))
             {
-                parameters["destination_url"] = DestinationUrl;
+                parameters["destination_url"] = RequestValues.Reveal(DestinationUrl);
             }
             return parameters;
         }

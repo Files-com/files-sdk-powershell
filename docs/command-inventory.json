@@ -1,6 +1,6 @@
 {
   "generated_from_schema": "swagger_doc-production.json",
-  "schema_sha256": "dc0e7496db15c16f447b5cf66c680682e943e0b827f3e211dd6300707a0ab42a",
+  "schema_sha256": "96423a9f9b19f43c1d6a29cc630e2f1f1906ccef612ba384a6e750c4129bdb79",
   "commands": [
     {
       "name": "Approve-FilesPartnerSiteRequest",
@@ -14273,7 +14273,7 @@
             {
               "name": "DestinationUrl",
               "wire_name": "destination_url",
-              "type": "System.String",
+              "type": "System.Security.SecureString",
               "required": false
             }
           ]
@@ -17240,7 +17240,7 @@
             {
               "name": "DestinationUrl",
               "wire_name": "destination_url",
-              "type": "System.String",
+              "type": "System.Security.SecureString",
               "required": false
             },
             {
@@ -21746,7 +21746,7 @@
             {
               "name": "DestinationUrl",
               "wire_name": "destination_url",
-              "type": "System.String",
+              "type": "System.Security.SecureString",
               "required": false
             }
           ]

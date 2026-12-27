@@ -83,7 +83,7 @@ namespace FilesCom.PowerShell.Models
         public string PinnedRegion { get; internal set; }
 
         /// <summary>
-        /// ID of Remote Server Credential, if applicable.
+        /// ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
         /// </summary>
         public long? RemoteServerCredentialId { get; internal set; }
 

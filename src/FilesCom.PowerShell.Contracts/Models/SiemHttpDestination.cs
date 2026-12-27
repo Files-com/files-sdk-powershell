@@ -28,7 +28,7 @@ namespace FilesCom.PowerShell.Models
         public string DestinationType { get; internal set; }
 
         /// <summary>
-        /// Destination Url
+        /// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         /// </summary>
         public string DestinationUrl { get; internal set; }
 
