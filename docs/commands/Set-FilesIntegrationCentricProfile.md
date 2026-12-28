@@ -47,7 +47,7 @@ The command supports -WhatIf, which describes the change without sending it to F
 ### Example 1: Update Integration Centric Profile
 
 ```powershell
-Set-FilesIntegrationCentricProfile -Id 1 -Name 'Business Systems Onboarding' -WorkspaceId 1
+Set-FilesIntegrationCentricProfile -Id 1 -Name 'Business Systems Onboarding' -ExpectedRemoteServers @(@{ })
 ```
 
 Writes the integration centric profile as Files.com returns it.
@@ -55,7 +55,7 @@ Writes the integration centric profile as Files.com returns it.
 ### Example 2: Act on integration centric profiles from the pipeline
 
 ```powershell
-Get-FilesIntegrationCentricProfile -Id 1 | Set-FilesIntegrationCentricProfile -Name 'Business Systems Onboarding' -WorkspaceId 1
+Get-FilesIntegrationCentricProfile -Id 1 | Set-FilesIntegrationCentricProfile -Name 'Business Systems Onboarding' -ExpectedRemoteServers @(@{ })
 ```
 
 Takes the integration centric profile from the pipeline and uses its Id and connection.
@@ -63,7 +63,7 @@ Takes the integration centric profile from the pipeline and uses its Id and conn
 ### Example 3: Preview the change
 
 ```powershell
-Set-FilesIntegrationCentricProfile -Id 1 -Name 'Business Systems Onboarding' -WorkspaceId 1 -WhatIf
+Set-FilesIntegrationCentricProfile -Id 1 -Name 'Business Systems Onboarding' -ExpectedRemoteServers @(@{ }) -WhatIf
 ```
 
 Describes the change without sending anything to Files.com.
@@ -97,33 +97,6 @@ Profile name
 
 ```yaml
 Type: System.String
-DefaultValue: ''
-SupportsWildcards: false
-Aliases: []
-ParameterSets:
-- Name: Id
-  Position: Named
-  IsRequired: false
-  ValueFromPipeline: false
-  ValueFromPipelineByPropertyName: false
-  ValueFromRemainingArguments: false
-- Name: InputObject
-  Position: Named
-  IsRequired: false
-  ValueFromPipeline: false
-  ValueFromPipelineByPropertyName: false
-  ValueFromRemainingArguments: false
-DontShow: false
-AcceptedValues: []
-HelpMessage: ''
-```
-
-### -WorkspaceId
-
-Workspace ID
-
-```yaml
-Type: System.Int64
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

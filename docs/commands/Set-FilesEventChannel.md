@@ -47,7 +47,7 @@ The command supports -WhatIf, which describes the change without sending it to F
 ### Example 1: Update Event Channel
 
 ```powershell
-Set-FilesEventChannel -Id 1 -Name 'example' -WorkspaceId 1
+Set-FilesEventChannel -Id 1 -Name 'example' -Description 'example'
 ```
 
 Writes the event channel as Files.com returns it.
@@ -55,7 +55,7 @@ Writes the event channel as Files.com returns it.
 ### Example 2: Act on event channels from the pipeline
 
 ```powershell
-Get-FilesEventChannel -Id 1 | Set-FilesEventChannel -Name 'example' -WorkspaceId 1
+Get-FilesEventChannel -Id 1 | Set-FilesEventChannel -Name 'example' -Description 'example'
 ```
 
 Takes the event channel from the pipeline and uses its Id and connection.
@@ -63,7 +63,7 @@ Takes the event channel from the pipeline and uses its Id and connection.
 ### Example 3: Preview the change
 
 ```powershell
-Set-FilesEventChannel -Id 1 -Name 'example' -WorkspaceId 1 -WhatIf
+Set-FilesEventChannel -Id 1 -Name 'example' -Description 'example' -WhatIf
 ```
 
 Describes the change without sending anything to Files.com.
@@ -97,33 +97,6 @@ Event Channel name.
 
 ```yaml
 Type: System.String
-DefaultValue: ''
-SupportsWildcards: false
-Aliases: []
-ParameterSets:
-- Name: Id
-  Position: Named
-  IsRequired: false
-  ValueFromPipeline: false
-  ValueFromPipelineByPropertyName: false
-  ValueFromRemainingArguments: false
-- Name: InputObject
-  Position: Named
-  IsRequired: false
-  ValueFromPipeline: false
-  ValueFromPipelineByPropertyName: false
-  ValueFromRemainingArguments: false
-DontShow: false
-AcceptedValues: []
-HelpMessage: ''
-```
-
-### -WorkspaceId
-
-Workspace ID. 0 means the default workspace.
-
-```yaml
-Type: System.Int64
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

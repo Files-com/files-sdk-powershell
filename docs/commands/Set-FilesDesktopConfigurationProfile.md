@@ -47,7 +47,7 @@ The command supports -WhatIf, which describes the change without sending it to F
 ### Example 1: Update Desktop Configuration Profile
 
 ```powershell
-Set-FilesDesktopConfigurationProfile -Id 1 -Name 'North America Desktop Profile' -WorkspaceId 1
+Set-FilesDesktopConfigurationProfile -Id 1 -Name 'North America Desktop Profile' -MountMappings @{ W = 'Americas' }
 ```
 
 Writes the desktop configuration profile as Files.com returns it.
@@ -55,7 +55,7 @@ Writes the desktop configuration profile as Files.com returns it.
 ### Example 2: Act on desktop configuration profiles from the pipeline
 
 ```powershell
-Get-FilesDesktopConfigurationProfile -Id 1 | Set-FilesDesktopConfigurationProfile -Name 'North America Desktop Profile' -WorkspaceId 1
+Get-FilesDesktopConfigurationProfile -Id 1 | Set-FilesDesktopConfigurationProfile -Name 'North America Desktop Profile' -MountMappings @{ W = 'Americas' }
 ```
 
 Takes the desktop configuration profile from the pipeline and uses its Id and connection.
@@ -63,7 +63,7 @@ Takes the desktop configuration profile from the pipeline and uses its Id and co
 ### Example 3: Preview the change
 
 ```powershell
-Set-FilesDesktopConfigurationProfile -Id 1 -Name 'North America Desktop Profile' -WorkspaceId 1 -WhatIf
+Set-FilesDesktopConfigurationProfile -Id 1 -Name 'North America Desktop Profile' -MountMappings @{ W = 'Americas' } -WhatIf
 ```
 
 Describes the change without sending anything to Files.com.
@@ -97,33 +97,6 @@ Profile name
 
 ```yaml
 Type: System.String
-DefaultValue: ''
-SupportsWildcards: false
-Aliases: []
-ParameterSets:
-- Name: Id
-  Position: Named
-  IsRequired: false
-  ValueFromPipeline: false
-  ValueFromPipelineByPropertyName: false
-  ValueFromRemainingArguments: false
-- Name: InputObject
-  Position: Named
-  IsRequired: false
-  ValueFromPipeline: false
-  ValueFromPipelineByPropertyName: false
-  ValueFromRemainingArguments: false
-DontShow: false
-AcceptedValues: []
-HelpMessage: ''
-```
-
-### -WorkspaceId
-
-Workspace ID
-
-```yaml
-Type: System.Int64
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

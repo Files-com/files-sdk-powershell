@@ -237,15 +237,6 @@ namespace FilesCom.PowerShell.Commands
         public bool? UseByDefault { get; set; }
 
         /// <summary>
-        /// Workspace ID. `0` means the default workspace.
-        /// </summary>
-        [Parameter(ParameterSetName = "Id")]
-        [Parameter(ParameterSetName = "InputObject")]
-        [FilesInteger]
-        [ValidateNotNull]
-        public long? WorkspaceId { get; set; }
-
-        /// <summary>
         /// The ai assistant personality to act on, such as one written by another FilesCom command. The command uses its
         /// Id and the connection that fetched it.
         /// </summary>
@@ -291,10 +282,6 @@ namespace FilesCom.PowerShell.Commands
             if (IsBound(nameof(UseByDefault)))
             {
                 parameters["use_by_default"] = UseByDefault.Value;
-            }
-            if (IsBound(nameof(WorkspaceId)))
-            {
-                parameters["workspace_id"] = WorkspaceId.Value;
             }
             return parameters;
         }

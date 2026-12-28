@@ -199,33 +199,6 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -WorkspaceId
-
-Workspace ID. `0` means the default workspace.
-
-```yaml
-Type: System.Int64
-DefaultValue: ''
-SupportsWildcards: false
-Aliases: []
-ParameterSets:
-- Name: Id
-  Position: Named
-  IsRequired: false
-  ValueFromPipeline: false
-  ValueFromPipelineByPropertyName: false
-  ValueFromRemainingArguments: false
-- Name: InputObject
-  Position: Named
-  IsRequired: false
-  ValueFromPipeline: false
-  ValueFromPipelineByPropertyName: false
-  ValueFromRemainingArguments: false
-DontShow: false
-AcceptedValues: []
-HelpMessage: ''
-```
-
 ### -InputObject
 
 The ai assistant personality to act on, such as one written by another FilesCom command. The command uses its Id and the connection that fetched it.

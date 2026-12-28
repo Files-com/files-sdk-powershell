@@ -202,15 +202,6 @@ namespace FilesCom.PowerShell.Commands
         public string Name { get; set; }
 
         /// <summary>
-        /// Workspace ID
-        /// </summary>
-        [Parameter(ParameterSetName = "Id")]
-        [Parameter(ParameterSetName = "InputObject")]
-        [FilesInteger]
-        [ValidateNotNull]
-        public long? WorkspaceId { get; set; }
-
-        /// <summary>
         /// Remote Server integrations the user is expected to add and connect. Each entry requires `server_type` and may include a display `name`.
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
@@ -261,10 +252,6 @@ namespace FilesCom.PowerShell.Commands
             if (IsBound(nameof(Name)))
             {
                 parameters["name"] = Name;
-            }
-            if (IsBound(nameof(WorkspaceId)))
-            {
-                parameters["workspace_id"] = WorkspaceId.Value;
             }
             if (IsBound(nameof(ExpectedRemoteServers)))
             {

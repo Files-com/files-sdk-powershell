@@ -121,14 +121,6 @@ namespace FilesCom.PowerShell.Commands
         public bool? RequireCompleteMetadataCapture { get; set; }
 
         /// <summary>
-        /// Workspace ID
-        /// </summary>
-        [Parameter()]
-        [FilesInteger]
-        [ValidateNotNull]
-        public long? WorkspaceId { get; set; }
-
-        /// <summary>
         /// Skip validating form email
         /// </summary>
         [Parameter()]
@@ -156,6 +148,14 @@ namespace FilesCom.PowerShell.Commands
         [FilesDictionary]
         [ValidateNotNull]
         public System.Collections.IDictionary[] FormFields { get; set; }
+
+        /// <summary>
+        /// Workspace ID
+        /// </summary>
+        [Parameter()]
+        [FilesInteger]
+        [ValidateNotNull]
+        public long? WorkspaceId { get; set; }
 
         /// <summary>Create Form Field Set.</summary>
         protected override void Execute()
@@ -185,10 +185,6 @@ namespace FilesCom.PowerShell.Commands
             {
                 parameters["require_complete_metadata_capture"] = RequireCompleteMetadataCapture.Value;
             }
-            if (IsBound(nameof(WorkspaceId)))
-            {
-                parameters["workspace_id"] = WorkspaceId.Value;
-            }
             if (IsBound(nameof(SkipEmail)))
             {
                 parameters["skip_email"] = SkipEmail.Value;
@@ -204,6 +200,10 @@ namespace FilesCom.PowerShell.Commands
             if (IsBound(nameof(FormFields)))
             {
                 parameters["form_fields"] = RequestValues.Objects(FormFields, "FormFields");
+            }
+            if (IsBound(nameof(WorkspaceId)))
+            {
+                parameters["workspace_id"] = WorkspaceId.Value;
             }
             return parameters;
         }
@@ -239,15 +239,6 @@ namespace FilesCom.PowerShell.Commands
         [Parameter(ParameterSetName = "InputObject")]
         [ValidateNotNull]
         public bool? RequireCompleteMetadataCapture { get; set; }
-
-        /// <summary>
-        /// Workspace ID
-        /// </summary>
-        [Parameter(ParameterSetName = "Id")]
-        [Parameter(ParameterSetName = "InputObject")]
-        [FilesInteger]
-        [ValidateNotNull]
-        public long? WorkspaceId { get; set; }
 
         /// <summary>
         /// Skip validating form email
@@ -320,10 +311,6 @@ namespace FilesCom.PowerShell.Commands
             if (IsBound(nameof(RequireCompleteMetadataCapture)))
             {
                 parameters["require_complete_metadata_capture"] = RequireCompleteMetadataCapture.Value;
-            }
-            if (IsBound(nameof(WorkspaceId)))
-            {
-                parameters["workspace_id"] = WorkspaceId.Value;
             }
             if (IsBound(nameof(SkipEmail)))
             {

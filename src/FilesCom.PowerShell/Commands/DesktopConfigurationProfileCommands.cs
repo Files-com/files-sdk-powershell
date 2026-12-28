@@ -213,15 +213,6 @@ namespace FilesCom.PowerShell.Commands
         public string Name { get; set; }
 
         /// <summary>
-        /// Workspace ID
-        /// </summary>
-        [Parameter(ParameterSetName = "Id")]
-        [Parameter(ParameterSetName = "InputObject")]
-        [FilesInteger]
-        [ValidateNotNull]
-        public long? WorkspaceId { get; set; }
-
-        /// <summary>
         /// Mount point mappings for the desktop app. Keys must be a single uppercase Windows drive letter other than A, B, or C, and values are Files.com paths to mount there.
         /// </summary>
         [Parameter(ParameterSetName = "Id")]
@@ -280,10 +271,6 @@ namespace FilesCom.PowerShell.Commands
             if (IsBound(nameof(Name)))
             {
                 parameters["name"] = Name;
-            }
-            if (IsBound(nameof(WorkspaceId)))
-            {
-                parameters["workspace_id"] = WorkspaceId.Value;
             }
             if (IsBound(nameof(MountMappings)))
             {

@@ -120,14 +120,6 @@ namespace FilesCom.PowerShell.Commands
         public string Name { get; set; }
 
         /// <summary>
-        /// Workspace ID. 0 means the default workspace.
-        /// </summary>
-        [Parameter()]
-        [FilesInteger]
-        [ValidateNotNull]
-        public long? WorkspaceId { get; set; }
-
-        /// <summary>
         /// Event Channel description.
         /// </summary>
         [Parameter()]
@@ -147,6 +139,14 @@ namespace FilesCom.PowerShell.Commands
         [Parameter()]
         [ValidateNotNull]
         public bool? DefaultChannel { get; set; }
+
+        /// <summary>
+        /// Workspace ID. 0 means the default workspace.
+        /// </summary>
+        [Parameter()]
+        [FilesInteger]
+        [ValidateNotNull]
+        public long? WorkspaceId { get; set; }
 
         /// <summary>Create Event Channel.</summary>
         protected override void Execute()
@@ -168,10 +168,6 @@ namespace FilesCom.PowerShell.Commands
             {
                 parameters["name"] = Name;
             }
-            if (IsBound(nameof(WorkspaceId)))
-            {
-                parameters["workspace_id"] = WorkspaceId.Value;
-            }
             if (IsBound(nameof(Description)))
             {
                 parameters["description"] = Description;
@@ -183,6 +179,10 @@ namespace FilesCom.PowerShell.Commands
             if (IsBound(nameof(DefaultChannel)))
             {
                 parameters["default_channel"] = DefaultChannel.Value;
+            }
+            if (IsBound(nameof(WorkspaceId)))
+            {
+                parameters["workspace_id"] = WorkspaceId.Value;
             }
             return parameters;
         }
@@ -210,15 +210,6 @@ namespace FilesCom.PowerShell.Commands
         [Parameter(ParameterSetName = "InputObject")]
         [ValidateNotNull]
         public string Name { get; set; }
-
-        /// <summary>
-        /// Workspace ID. 0 means the default workspace.
-        /// </summary>
-        [Parameter(ParameterSetName = "Id")]
-        [Parameter(ParameterSetName = "InputObject")]
-        [FilesInteger]
-        [ValidateNotNull]
-        public long? WorkspaceId { get; set; }
 
         /// <summary>
         /// Event Channel description.
@@ -278,10 +269,6 @@ namespace FilesCom.PowerShell.Commands
             if (IsBound(nameof(Name)))
             {
                 parameters["name"] = Name;
-            }
-            if (IsBound(nameof(WorkspaceId)))
-            {
-                parameters["workspace_id"] = WorkspaceId.Value;
             }
             if (IsBound(nameof(Description)))
             {

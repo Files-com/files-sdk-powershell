@@ -37,7 +37,7 @@ The command supports -WhatIf, which describes the change without sending it to F
 ### Example 1: Create Event Channel
 
 ```powershell
-New-FilesEventChannel -Name 'example' -WorkspaceId 1 -Description 'example'
+New-FilesEventChannel -Name 'example' -Description 'example' -Enabled $true
 ```
 
 Writes the event channel returned.
@@ -45,7 +45,7 @@ Writes the event channel returned.
 ### Example 2: Preview the change
 
 ```powershell
-New-FilesEventChannel -Name 'example' -WorkspaceId 1 -Description 'example' -WhatIf
+New-FilesEventChannel -Name 'example' -Description 'example' -Enabled $true -WhatIf
 ```
 
 Describes the change without sending anything to Files.com.
@@ -65,27 +65,6 @@ ParameterSets:
 - Name: (All)
   Position: Named
   IsRequired: true
-  ValueFromPipeline: false
-  ValueFromPipelineByPropertyName: false
-  ValueFromRemainingArguments: false
-DontShow: false
-AcceptedValues: []
-HelpMessage: ''
-```
-
-### -WorkspaceId
-
-Workspace ID. 0 means the default workspace.
-
-```yaml
-Type: System.Int64
-DefaultValue: ''
-SupportsWildcards: false
-Aliases: []
-ParameterSets:
-- Name: (All)
-  Position: Named
-  IsRequired: false
   ValueFromPipeline: false
   ValueFromPipelineByPropertyName: false
   ValueFromRemainingArguments: false
@@ -142,6 +121,27 @@ Whether this Event Channel is the default destination for newly published events
 
 ```yaml
 Type: System.Boolean
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -WorkspaceId
+
+Workspace ID. 0 means the default workspace.
+
+```yaml
+Type: System.Int64
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

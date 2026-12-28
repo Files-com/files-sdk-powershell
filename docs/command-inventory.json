@@ -1,6 +1,6 @@
 {
   "generated_from_schema": "swagger_doc-production.json",
-  "schema_sha256": "c2b2ac6f05487f1f9ce2e715631a3fd4fc819bc7617d0c80b0d426d4f3b14d42",
+  "schema_sha256": "df2e53dd8a3128d4ebebcd561ae7e1d3e1ce46497699f96ff1657e473608b7cc",
   "commands": [
     {
       "name": "Approve-FilesPartnerSiteRequest",
@@ -10731,12 +10731,6 @@
               "required": true
             },
             {
-              "name": "WorkspaceId",
-              "wire_name": "workspace_id",
-              "type": "System.Int64",
-              "required": false
-            },
-            {
               "name": "Description",
               "wire_name": "description",
               "type": "System.String",
@@ -10752,6 +10746,12 @@
               "name": "DefaultChannel",
               "wire_name": "default_channel",
               "type": "System.Boolean",
+              "required": false
+            },
+            {
+              "name": "WorkspaceId",
+              "wire_name": "workspace_id",
+              "type": "System.Int64",
               "required": false
             }
           ]
@@ -11382,12 +11382,6 @@
               "required": null
             },
             {
-              "name": "WorkspaceId",
-              "wire_name": "workspace_id",
-              "type": "System.Int64",
-              "required": null
-            },
-            {
               "name": "SkipEmail",
               "wire_name": "skip_email",
               "type": "System.Boolean",
@@ -11409,6 +11403,12 @@
               "name": "FormFields",
               "wire_name": "form_fields",
               "type": "System.Collections.IDictionary[]",
+              "required": null
+            },
+            {
+              "name": "WorkspaceId",
+              "wire_name": "workspace_id",
+              "type": "System.Int64",
               "required": null
             }
           ]
@@ -17508,12 +17508,6 @@
               "wire_name": "use_by_default",
               "type": "System.Boolean",
               "required": false
-            },
-            {
-              "name": "WorkspaceId",
-              "wire_name": "workspace_id",
-              "type": "System.Int64",
-              "required": false
             }
           ]
         }
@@ -18863,12 +18857,6 @@
               "required": false
             },
             {
-              "name": "WorkspaceId",
-              "wire_name": "workspace_id",
-              "type": "System.Int64",
-              "required": false
-            },
-            {
               "name": "MountMappings",
               "wire_name": "mount_mappings",
               "type": "System.Collections.IDictionary",
@@ -18918,12 +18906,6 @@
               "name": "Name",
               "wire_name": "name",
               "type": "System.String",
-              "required": false
-            },
-            {
-              "name": "WorkspaceId",
-              "wire_name": "workspace_id",
-              "type": "System.Int64",
               "required": false
             },
             {
@@ -19423,12 +19405,6 @@
               "required": null
             },
             {
-              "name": "WorkspaceId",
-              "wire_name": "workspace_id",
-              "type": "System.Int64",
-              "required": null
-            },
-            {
               "name": "SkipEmail",
               "wire_name": "skip_email",
               "type": "System.Boolean",
@@ -19739,12 +19715,6 @@
               "name": "Name",
               "wire_name": "name",
               "type": "System.String",
-              "required": false
-            },
-            {
-              "name": "WorkspaceId",
-              "wire_name": "workspace_id",
-              "type": "System.Int64",
               "required": false
             },
             {
