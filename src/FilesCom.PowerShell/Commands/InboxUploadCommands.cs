@@ -86,6 +86,24 @@ namespace FilesCom.PowerShell.Commands
         [ValidateNotNull]
         public System.Collections.IDictionary FilterLteq { get; set; }
 
+        /// <summary>
+        /// ID of the associated Inbox. Either this or `inbox_registration_id` is required if the user is not a Site Admin.
+        /// </summary>
+        [Parameter(ParameterSetName = "List")]
+        [Parameter(ParameterSetName = "Page")]
+        [FilesInteger]
+        [ValidateNotNull]
+        public long? InboxId { get; set; }
+
+        /// <summary>
+        /// ID of the associated Inbox Registration. Either this or `inbox_id` is required if the user is not a Site Admin.
+        /// </summary>
+        [Parameter(ParameterSetName = "List")]
+        [Parameter(ParameterSetName = "Page")]
+        [FilesInteger]
+        [ValidateNotNull]
+        public long? InboxRegistrationId { get; set; }
+
         /// <summary>List Inbox Uploads.</summary>
         protected override void Execute()
         {
@@ -126,6 +144,14 @@ namespace FilesCom.PowerShell.Commands
             if (IsBound(nameof(FilterLteq)))
             {
                 parameters["filter_lteq"] = RequestValues.QueryObject(FilterLteq, "FilterLteq");
+            }
+            if (IsBound(nameof(InboxId)))
+            {
+                parameters["inbox_id"] = InboxId.Value;
+            }
+            if (IsBound(nameof(InboxRegistrationId)))
+            {
+                parameters["inbox_registration_id"] = InboxRegistrationId.Value;
             }
             return parameters;
         }
